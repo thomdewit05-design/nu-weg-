@@ -1,0 +1,54 @@
+# Controleert bij elke push of de app compileert en of de tests van de rekenkern slagen.
+# Er wordt niets ondertekend en niets geüpload; hier zijn geen geheimen voor nodig.
+name: Build
+
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Xcode-versie
+        run: xcodebuild -version
+
+      - name: Tests van de rekenkern
+        run: swift test
+
+      - name: XcodeGen
+        run: |
+          command -v xcodegen >/dev/null || brew install xcodegen
+          xcodegen generate
+
+      - name: App bouwen voor de simulator
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project NuWeg.xcodeproj \
+            -scheme NuWeg \
+            -configuration Debug \
+            -destination "generic/platform=iOS Simulator" \
+            -skipPackagePluginValidation -skipMacroValidation \
+            CODE_SIGNING_ALLOWED=NO \
+            | tee build.log | grep -E "error:|warning: unre|BUILD|\*\* " || true
+          grep -q "BUILD SUCCEEDED" build.log
+
+      - name: Buildlog bewaren
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+          if-no-files-found: ignore
