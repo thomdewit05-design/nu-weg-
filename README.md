@@ -5,9 +5,11 @@ vervoermiddel: lopen, fiets, e-bike, speed-pedelec, snorfiets, bromfiets, brommo
 Met eigen navigatie voor de tweewielers en de brommobiel.
 
 > **Stand van zaken.** Alle 13 fasen uit het bouwplan staan in code. De rekenkern is getest
-> (72 unit tests, `swift test`, alle groen). De app zelf (SwiftUI, kaart, navigatie, advertenties,
-> aankopen) is **nog nooit gecompileerd of gestart**: dat kan alleen in Xcode op een Mac.
-> Reken bij de eerste build op een aantal compileerfouten die opgelost moeten worden.
+> (72 unit tests, alle groen) en de app compileert op GitHub Actions voor de simulator.
+> De app is **nog nooit gestart of op een toestel getest**: schermen, kaart, navigatie, advertenties
+> en aankopen zijn dus niet in werking gezien.
+>
+> Geen Mac? Zie [`docs/TESTFLIGHT.md`](docs/TESTFLIGHT.md) om via GitHub Actions naar TestFlight te uploaden.
 
 ## In 6 stappen op je iPhone
 
