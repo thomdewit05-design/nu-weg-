@@ -1,0 +1,18 @@
+name = "nuweg-proxy"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+CLIENT_ID = "nuweg-ios"
+# Maximaal aantal routes per dag over alle gebruikers samen. 0 = geen grens.
+# Werkt alleen met de KV-koppeling hieronder.
+DAILY_ROUTE_LIMIT = "2000"
+PER_IP_PER_MINUTE = "20"
+STYLE_LIGHT = "alidade_smooth"
+STYLE_DARK = "alidade_smooth_dark"
+
+# Dagteller. Maak de opslag aan met: npx wrangler kv namespace create COUNTERS
+# en zet het id dat je terugkrijgt hieronder; haal daarna de # weg.
+# [[kv_namespaces]]
+# binding = "COUNTERS"
+# id = "VUL_HIER_HET_ID_IN"

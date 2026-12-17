@@ -1,0 +1,2820 @@
+{
+  "sourceLanguage": "nl",
+  "strings": {
+    "%@ km/u": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ km/h"
+          }
+        }
+      }
+    },
+    "%@ min": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ min"
+          }
+        }
+      }
+    },
+    "%@ min te vroeg": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ min early"
+          }
+        }
+      }
+    },
+    "%@ u": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ h"
+          }
+        }
+      }
+    },
+    "%@ u %@ min": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ h %2$@ min"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ u %2$@ min"
+          }
+        }
+      }
+    },
+    "%@: deur uit om %@ (%@).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: leave at %2$@ (%3$@)."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: deur uit om %2$@ (%3$@)."
+          }
+        }
+      }
+    },
+    "%@: deur uit om %@ (%@). Tik om de aftelklok te starten.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: leave at %2$@ (%3$@). Tap to start the countdown."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: deur uit om %2$@ (%3$@). Tik om de aftelklok te starten."
+          }
+        }
+      }
+    },
+    "%@: deur uit om %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: leave at %2$@."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: deur uit om %2$@."
+          }
+        }
+      }
+    },
+    "%@: vertrek nu om op tijd te zijn (%@).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: leave now to be on time (%2$@)."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: vertrek nu om op tijd te zijn (%2$@)."
+          }
+        }
+      }
+    },
+    "10 min te vroeg": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 min early"
+          }
+        }
+      }
+    },
+    "45 km/u, niet op de autoweg of snelweg": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "45 km/h, not on expressways or motorways"
+          }
+        }
+      }
+    },
+    "5 min te vroeg": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 min early"
+          }
+        }
+      }
+    },
+    "Aandrijving": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drive"
+          }
+        }
+      }
+    },
+    "Aangekomen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrived"
+          }
+        }
+      }
+    },
+    "Aankomsttijd": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrival time"
+          }
+        }
+      }
+    },
+    "Aankoop herstellen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore purchase"
+          }
+        }
+      }
+    },
+    "Abonnementen verlengen automatisch tot je opzegt, minstens 24 uur voor het einde van de periode. Opzeggen kan in je App Store-instellingen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subscriptions renew automatically until you cancel, at least 24 hours before the end of the period. You can cancel in your App Store settings."
+          }
+        }
+      }
+    },
+    "Advertentie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ad"
+          }
+        }
+      }
+    },
+    "Advertentievoorkeuren": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ad preferences"
+          }
+        }
+      }
+    },
+    "Afspraak": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appointment"
+          }
+        }
+      }
+    },
+    "Afspraak niet gevonden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appointment not found"
+          }
+        }
+      }
+    },
+    "Afspraak verwijderen?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete appointment?"
+          }
+        }
+      }
+    },
+    "Afspraken met een adres krijgen vanzelf een vertrektijd.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Events with an address get a departure time automatically."
+          }
+        }
+      }
+    },
+    "Afspraken met een adres krijgen vanzelf een vertrektijd. De app leest alleen en schrijft niets in je agenda.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Events with an address get a departure time automatically. The app only reads and never writes to your calendar."
+          }
+        }
+      }
+    },
+    "Agenda": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calendar"
+          }
+        }
+      }
+    },
+    "Agenda-afspraak": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calendar event"
+          }
+        }
+      }
+    },
+    "Agenda-koppeling": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calendar link"
+          }
+        }
+      }
+    },
+    "Agenda-koppeling, lerend tempo, geen advertenties": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calendar link, learning pace, no ads"
+          }
+        }
+      }
+    },
+    "Akkoord en verder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agree and continue"
+          }
+        }
+      }
+    },
+    "Anders rekent de app vanaf je thuisadres.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otherwise the app calculates from your home address."
+          }
+        }
+      }
+    },
+    "Annuleer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "Apple Kaarten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Maps"
+          }
+        }
+      }
+    },
+    "Apple Kaarten kent de regels voor jouw voertuig niet. Let extra op de borden.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Maps doesn't know the rules for your vehicle. Pay extra attention to the signs."
+          }
+        }
+      }
+    },
+    "Auto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Car"
+          }
+        }
+      }
+    },
+    "Auto en lopen openen in": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open car and walking in"
+          }
+        }
+      }
+    },
+    "Begrepen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Got it"
+          }
+        }
+      }
+    },
+    "Bekijk premium": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View premium"
+          }
+        }
+      }
+    },
+    "Benzine": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Petrol"
+          }
+        }
+      }
+    },
+    "Bestemming": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Destination"
+          }
+        }
+      }
+    },
+    "Bewaar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        }
+      }
+    },
+    "Bewaar als vaste bestemming": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save as favourite"
+          }
+        }
+      }
+    },
+    "Bewaar en vergelijk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save and compare"
+          }
+        }
+      }
+    },
+    "Blauw": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blue"
+          }
+        }
+      }
+    },
+    "Blauw kenteken": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blue plate"
+          }
+        }
+      }
+    },
+    "Blauw kenteken, 25 km/u": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blue plate, 25 km/h"
+          }
+        }
+      }
+    },
+    "Bromfiets": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moped"
+          }
+        }
+      }
+    },
+    "Bromfiets, 45 km/u": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moped, 45 km/h"
+          }
+        }
+      }
+    },
+    "Brommobiel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microcar"
+          }
+        }
+      }
+    },
+    "Bèta: de route kan over een fietspad lopen waar snorfietsen naar de rijbaan moeten, zoals in Amsterdam en Utrecht. Let op de borden.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beta: the route may use a cycle path where light mopeds must use the carriageway, as in Amsterdam and Utrecht. Watch the signs."
+          }
+        }
+      }
+    },
+    "Bèta: de route kan over een pad lopen waar je snorfiets niet mag komen, zoals een onverplicht fietspad of een fietspad met rijbaanplicht. Let op de borden.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beta: the route may use a path where your light moped isn't allowed, such as a non-mandatory cycle path or one where you must use the carriageway. Watch the signs."
+          }
+        }
+      }
+    },
+    "Daglimiet bereikt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily limit reached"
+          }
+        }
+      }
+    },
+    "De aankoop is niet gelukt. Probeer het later opnieuw.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The purchase failed. Please try again later."
+          }
+        }
+      }
+    },
+    "De aankoop kon niet worden gecontroleerd.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The purchase could not be verified."
+          }
+        }
+      }
+    },
+    "De aankoop wacht op goedkeuring.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The purchase is waiting for approval."
+          }
+        }
+      }
+    },
+    "De app leert van je eigen ritten hoe snel jij echt bent.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app learns from your own trips how fast you really are."
+          }
+        }
+      }
+    },
+    "De borden en regels op straat gaan altijd voor. De kaart kan afwijken van wat er op straat staat.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Road signs and rules always come first. The map may differ from what is on the street."
+          }
+        }
+      }
+    },
+    "De borden en regels op straat gaan altijd voor. Je blijft zelf verantwoordelijk.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Road signs and rules always come first. You remain responsible yourself."
+          }
+        }
+      }
+    },
+    "De kleur van je kenteken bepaalt waar je mag rijden.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The colour of your plate determines where you may ride."
+          }
+        }
+      }
+    },
+    "De route kon niet worden berekend. Probeer het opnieuw.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The route could not be calculated. Please try again."
+          }
+        }
+      }
+    },
+    "De routedienst is in deze versie nog niet gekoppeld.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The routing service is not connected in this version yet."
+          }
+        }
+      }
+    },
+    "De routedienst is op dit moment niet bereikbaar. Je kunt de route openen in Apple Kaarten.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The routing service is unavailable right now. You can open the route in Apple Maps."
+          }
+        }
+      }
+    },
+    "De snelheid die je op een vrij stuk rijdt. De routedienst rekent hiermee.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The speed you ride on a clear stretch. The routing service uses this."
+          }
+        }
+      }
+    },
+    "Deur uit": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave"
+          }
+        }
+      }
+    },
+    "Deur uit over": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave in"
+          }
+        }
+      }
+    },
+    "E-bike": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-bike"
+          }
+        }
+      }
+    },
+    "Een aftelklok op je vergrendelscherm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A countdown on your Lock Screen"
+          }
+        }
+      }
+    },
+    "Een route berekenen kan alleen met internet. Probeer het opnieuw als je weer bereik hebt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculating a route needs an internet connection. Try again when you're back online."
+          }
+        }
+      }
+    },
+    "Een rustig scherm, overal in de app.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A calm screen, everywhere in the app."
+          }
+        }
+      }
+    },
+    "Eenmalig": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One-time"
+          }
+        }
+      }
+    },
+    "Eenmalig. Tik op dagen om te herhalen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One-time. Tap days to repeat."
+          }
+        }
+      }
+    },
+    "Eerstvolgende vertrek": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next departure"
+          }
+        }
+      }
+    },
+    "Eigen minuten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your own minutes"
+          }
+        }
+      }
+    },
+    "Elektrisch": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Electric"
+          }
+        }
+      }
+    },
+    "Elke dag op tijd, zonder erbij na te denken.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On time every day, without thinking about it."
+          }
+        }
+      }
+    },
+    "Er ging iets mis": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something went wrong"
+          }
+        }
+      }
+    },
+    "Er is geen eerdere aankoop gevonden.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No earlier purchase was found."
+          }
+        }
+      }
+    },
+    "Er is geen route voor dit voertuig naar deze bestemming.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is no route for this vehicle to this destination."
+          }
+        }
+      }
+    },
+    "Er zijn": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Be there"
+          }
+        }
+      }
+    },
+    "Er zijn om": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Be there at"
+          }
+        }
+      }
+    },
+    "Er zijn om %@ · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Be there at %1$@ · %2$@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er zijn om %1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "Eén keer betalen, altijd premium": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pay once, premium forever"
+          }
+        }
+      }
+    },
+    "Fiets": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bicycle"
+          }
+        }
+      }
+    },
+    "Fiets/bromfietspad": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cycle/moped path"
+          }
+        }
+      }
+    },
+    "Fietspad": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cycle path"
+          }
+        }
+      }
+    },
+    "Ga even naar buiten of wacht tot je telefoon je plek gevonden heeft, en probeer het opnieuw.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step outside or wait until your phone has found your position, then try again."
+          }
+        }
+      }
+    },
+    "Ga verder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue"
+          }
+        }
+      }
+    },
+    "Geef Nu Weg volledige toegang tot je agenda in de iOS-instellingen om de koppeling te gebruiken.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Give Nu Weg full access to your calendar in iOS Settings to use the link."
+          }
+        }
+      }
+    },
+    "Geel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yellow"
+          }
+        }
+      }
+    },
+    "Geel kenteken": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yellow plate"
+          }
+        }
+      }
+    },
+    "Geel kenteken, 45 km/u": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yellow plate, 45 km/h"
+          }
+        }
+      }
+    },
+    "Geel kenteken, tot 45 km/u, helm verplicht": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yellow plate, up to 45 km/h, helmet required"
+          }
+        }
+      }
+    },
+    "Geen advertenties": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No ads"
+          }
+        }
+      }
+    },
+    "Geen afspraak gepland": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No appointment planned"
+          }
+        }
+      }
+    },
+    "Geen daglimiet van 3 genavigeerde ritten.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No daily limit of 3 navigated trips."
+          }
+        }
+      }
+    },
+    "Geen route gevonden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No route found"
+          }
+        }
+      }
+    },
+    "Geen route voor dit voertuig": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No route for this vehicle"
+          }
+        }
+      }
+    },
+    "Geen toegang tot je agenda": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No access to your calendar"
+          }
+        }
+      }
+    },
+    "Geen verbinding": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No connection"
+          }
+        }
+      }
+    },
+    "Geen verbinding. De route loopt door; herberekenen wacht tot er weer bereik is.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No connection. The route continues; rerouting waits until you're back online."
+          }
+        }
+      }
+    },
+    "Gekozen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected"
+          }
+        }
+      }
+    },
+    "Gelogde ritten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Logged trips"
+          }
+        }
+      }
+    },
+    "Gemeld. Volgende routes vermijden deze plek.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reported. Future routes will avoid this spot."
+          }
+        }
+      }
+    },
+    "Gemelde plekken": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reported spots"
+          }
+        }
+      }
+    },
+    "Gewone fiets": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regular bicycle"
+          }
+        }
+      }
+    },
+    "Google Maps": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google Maps"
+          }
+        }
+      }
+    },
+    "Gratis bewaar je 3 vaste bestemmingen. Met premium is dat onbeperkt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The free version stores 3 favourites. Premium is unlimited."
+          }
+        }
+      }
+    },
+    "Gratis maak je 1 herhalende afspraak. Met premium is dat onbeperkt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The free version allows 1 recurring appointment. Premium is unlimited."
+          }
+        }
+      }
+    },
+    "Gratis navigeer je %@ ritten per dag. Morgen kan het weer, of navigeer onbeperkt met premium.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The free version navigates %@ trips a day. Try again tomorrow, or navigate without limits with premium."
+          }
+        }
+      }
+    },
+    "Herhaalt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repeats"
+          }
+        }
+      }
+    },
+    "Herhalen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repeat"
+          }
+        }
+      }
+    },
+    "Herstellen is niet gelukt. Probeer het later opnieuw.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restoring failed. Please try again later."
+          }
+        }
+      }
+    },
+    "Hier mag ik niet rijden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm not allowed here"
+          }
+        }
+      }
+    },
+    "Hoe laat je de deur uit moet voor je volgende afspraak.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When to leave for your next appointment."
+          }
+        }
+      }
+    },
+    "Huidige plek": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current location"
+          }
+        }
+      }
+    },
+    "Ik ben weg": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I've left"
+          }
+        }
+      }
+    },
+    "Ik heb een garage": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I have a garage"
+          }
+        }
+      }
+    },
+    "Instellingen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        }
+      }
+    },
+    "Je afspraken en instellingen blijven op je toestel. Alleen het begin- en eindpunt van een route gaan naar de routedienst. Vertrektijden zijn schattingen, geen garantie.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your appointments and settings stay on your device. Only the start and end point of a route go to the routing service. Departure times are estimates, not a guarantee."
+          }
+        }
+      }
+    },
+    "Je bent er": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You've arrived"
+          }
+        }
+      }
+    },
+    "Je blijft zelf verantwoordelijk voor hoe en waar je rijdt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You remain responsible for how and where you ride."
+          }
+        }
+      }
+    },
+    "Je krijgt drie meldingen per afspraak: over 10 minuten klaarmaken, klaarmaken en nu weg.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You get three notifications per appointment: get ready in 10 minutes, get ready, and leave now."
+          }
+        }
+      }
+    },
+    "Je plek is niet te bepalen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't determine your location"
+          }
+        }
+      }
+    },
+    "Kies dit vervoermiddel en start het aftellen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose this transport and start the countdown"
+          }
+        }
+      }
+    },
+    "Kies een bestemming en een aankomsttijd. Je ziet per vervoermiddel hoe laat je de deur uit moet.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a destination and an arrival time. You'll see per transport mode when to leave."
+          }
+        }
+      }
+    },
+    "Kies eerst een vervoermiddel in de vergelijking.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First choose a transport mode in the comparison."
+          }
+        }
+      }
+    },
+    "Klaarmaken": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get ready"
+          }
+        }
+      }
+    },
+    "Klaarmaken over": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get ready in"
+          }
+        }
+      }
+    },
+    "Klaarmaken, deur uit over": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get ready, leave in"
+          }
+        }
+      }
+    },
+    "Klaarmaken: jas, schoenen, voertuig pakken. Daarna: stallen of parkeren en het laatste stuk lopen. Routeplanners slaan deze minuten over.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get ready: coat, shoes, grabbing your vehicle. Afterwards: parking and walking the last bit. Route planners skip these minutes."
+          }
+        }
+      }
+    },
+    "Kleur van het kenteken": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plate colour"
+          }
+        }
+      }
+    },
+    "Komende afspraken": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upcoming appointments"
+          }
+        }
+      }
+    },
+    "Laatst weg": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latest departure"
+          }
+        }
+      }
+    },
+    "Lees de volledige voorwaarden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read the full terms"
+          }
+        }
+      }
+    },
+    "Lerend tempo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Learning pace"
+          }
+        }
+      }
+    },
+    "Lerend tempo gebruiken met premium": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use learning pace with premium"
+          }
+        }
+      }
+    },
+    "Locatie staat uit": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Location is off"
+          }
+        }
+      }
+    },
+    "Lopen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Walking"
+          }
+        }
+      }
+    },
+    "Maximumsnelheid %@ kilometer per uur": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speed limit %@ kilometres per hour"
+          }
+        }
+      }
+    },
+    "Meer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More"
+          }
+        }
+      }
+    },
+    "Meldingen gaan af, ook als de app dicht is": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications arrive even when the app is closed"
+          }
+        }
+      }
+    },
+    "Meldingen toestaan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow notifications"
+          }
+        }
+      }
+    },
+    "Met een benzinemotor mag je niet op het onverplichte fietspad (rechthoekig bord “fietspad”).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With a petrol engine you may not use the non-mandatory cycle path (rectangular “fietspad” sign)."
+          }
+        }
+      }
+    },
+    "Na elke rit met “Ik ben weg” en “Aangekomen” vergelijkt de app je echte reistijd met de schatting. Boven 1 ben je langzamer dan de schatting, onder 1 sneller.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After each trip with “I've left” and “Arrived”, the app compares your real travel time with the estimate. Above 1 you're slower than the estimate, below 1 faster."
+          }
+        }
+      }
+    },
+    "Naam (optioneel), bijvoorbeeld Werk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name (optional), for example Work"
+          }
+        }
+      }
+    },
+    "Navigatie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Navigation"
+          }
+        }
+      }
+    },
+    "Navigatie is even niet beschikbaar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Navigation is temporarily unavailable"
+          }
+        }
+      }
+    },
+    "Navigatie is nog niet ingesteld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Navigation isn't set up yet"
+          }
+        }
+      }
+    },
+    "Navigatie staat tijdelijk uit. Je kunt de route openen in Apple Kaarten.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Navigation is temporarily switched off. You can open the route in Apple Maps."
+          }
+        }
+      }
+    },
+    "Navigatie voor de snorfiets is bèta: de kaart kent niet alle snorfietsverboden, zoals in Amsterdam en Utrecht. Let altijd op de borden.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light moped navigation is beta: the map doesn't know every light moped ban, as in Amsterdam and Utrecht. Always watch the signs."
+          }
+        }
+      }
+    },
+    "Navigatie voor de snorfiets is bèta: de kaart kent niet alle snorfietsverboden. Met een benzinemotor mag je niet op het onverplichte fietspad. Let altijd op de borden.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light moped navigation is beta: the map doesn't know every light moped ban. With a petrol engine you may not use the non-mandatory cycle path. Always watch the signs."
+          }
+        }
+      }
+    },
+    "Niet ingesteld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not set"
+          }
+        }
+      }
+    },
+    "Nieuwe afspraak": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New appointment"
+          }
+        }
+      }
+    },
+    "Nieuwe route berekenen…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculating new route…"
+          }
+        }
+      }
+    },
+    "Nog geen vertrektijd": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No departure time yet"
+          }
+        }
+      }
+    },
+    "Nog geen vertrektijden. Trek het scherm omlaag om opnieuw te rekenen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No departure times yet. Pull down to recalculate."
+          }
+        }
+      }
+    },
+    "Nu Weg": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu Weg"
+          }
+        }
+      }
+    },
+    "Nu Weg Premium": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu Weg Premium"
+          }
+        }
+      }
+    },
+    "Nu Weg heeft je locatie nodig om te navigeren. Zet locatie aan bij “Bij gebruik van de app”.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu Weg needs your location to navigate. Set location to “While Using the App”."
+          }
+        }
+      }
+    },
+    "Nu Weg rekent uit hoe laat je de deur uit moet. Je thuisadres blijft op je toestel.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu Weg works out when you need to leave. Your home address stays on your device."
+          }
+        }
+      }
+    },
+    "Nu niet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not now"
+          }
+        }
+      }
+    },
+    "Nu weg": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave now"
+          }
+        }
+      }
+    },
+    "Onbeperkt bewaren": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlimited saving"
+          }
+        }
+      }
+    },
+    "Onbeperkt navigeren": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlimited navigation"
+          }
+        }
+      }
+    },
+    "Onderweg, aankomst over": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On the way, arriving in"
+          }
+        }
+      }
+    },
+    "Op tijd een seintje": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A timely nudge"
+          }
+        }
+      }
+    },
+    "Open Instellingen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Settings"
+          }
+        }
+      }
+    },
+    "Open in Apple Kaarten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open in Apple Maps"
+          }
+        }
+      }
+    },
+    "Opnieuw berekenen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recalculate"
+          }
+        }
+      }
+    },
+    "Over 10 minuten klaarmaken": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get ready in 10 minutes"
+          }
+        }
+      }
+    },
+    "Parkeren en lopen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parking and walking"
+          }
+        }
+      }
+    },
+    "Per jaar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per year"
+          }
+        }
+      }
+    },
+    "Per maand": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per month"
+          }
+        }
+      }
+    },
+    "Personenauto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passenger car"
+          }
+        }
+      }
+    },
+    "Plekken die je meldde met “Hier mag ik niet rijden” worden bij volgende routes vermeden. De borden en regels op straat gaan altijd voor.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spots you reported with “I'm not allowed here” are avoided in future routes. Road signs and rules always come first."
+          }
+        }
+      }
+    },
+    "Precies op tijd": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exactly on time"
+          }
+        }
+      }
+    },
+    "Premium": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premium"
+          }
+        }
+      }
+    },
+    "Premium is actief": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premium is active"
+          }
+        }
+      }
+    },
+    "Premium is actief. Bedankt!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premium is active. Thank you!"
+          }
+        }
+      }
+    },
+    "Premium nodig": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premium required"
+          }
+        }
+      }
+    },
+    "Prijzen laden…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading prices…"
+          }
+        }
+      }
+    },
+    "Prijzen zijn nu niet beschikbaar. Probeer het later opnieuw.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prices are unavailable right now. Please try again later."
+          }
+        }
+      }
+    },
+    "Privacy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy"
+          }
+        }
+      }
+    },
+    "Privacybeleid": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy policy"
+          }
+        }
+      }
+    },
+    "Reistijd niet beschikbaar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Travel time unavailable"
+          }
+        }
+      }
+    },
+    "Rijbaan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carriageway"
+          }
+        }
+      }
+    },
+    "Route berekenen…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculating route…"
+          }
+        }
+      }
+    },
+    "Routedienst nog niet ingesteld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Routing service not set up yet"
+          }
+        }
+      }
+    },
+    "Routedienst tijdelijk niet beschikbaar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Routing service temporarily unavailable"
+          }
+        }
+      }
+    },
+    "Scooter": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scooter"
+          }
+        }
+      }
+    },
+    "Sluit": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
+    "Snelheid": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speed"
+          }
+        }
+      }
+    },
+    "Snorfiets": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light moped"
+          }
+        }
+      }
+    },
+    "Snorfiets of bromfiets; je kiest zo de kentekenkleur": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light moped or moped; you'll pick the plate colour next"
+          }
+        }
+      }
+    },
+    "Snorfiets, 25 km/u": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light moped, 25 km/h"
+          }
+        }
+      }
+    },
+    "Snorfietsnavigatie is bèta. Let altijd op de borden.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light moped navigation is beta. Always watch the signs."
+          }
+        }
+      }
+    },
+    "Speed-pedelec": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speed pedelec"
+          }
+        }
+      }
+    },
+    "Speling": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slack"
+          }
+        }
+      }
+    },
+    "Stallen en lopen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parking and walking"
+          }
+        }
+      }
+    },
+    "Standaardwaarden herstellen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore defaults"
+          }
+        }
+      }
+    },
+    "Stap %@ van %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step %1$@ of %2$@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stap %1$@ van %2$@"
+          }
+        }
+      }
+    },
+    "Start": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start"
+          }
+        }
+      }
+    },
+    "Start navigatie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start navigation"
+          }
+        }
+      }
+    },
+    "Stop": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        }
+      }
+    },
+    "Stop navigatie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop navigation"
+          }
+        }
+      }
+    },
+    "Taal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Language"
+          }
+        }
+      }
+    },
+    "Taal wijzigen in iOS-instellingen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change language in iOS Settings"
+          }
+        }
+      }
+    },
+    "Te voet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On foot"
+          }
+        }
+      }
+    },
+    "Telefoon in een houder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phone in a holder"
+          }
+        }
+      }
+    },
+    "Tempofactor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pace factor"
+          }
+        }
+      }
+    },
+    "Terug": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        }
+      }
+    },
+    "Thuis": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home"
+          }
+        }
+      }
+    },
+    "Thuisadres": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home address"
+          }
+        }
+      }
+    },
+    "Tijd om te gaan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time to go"
+          }
+        }
+      }
+    },
+    "Tik om de vertrektijden te bekijken": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to see the departure times"
+          }
+        }
+      }
+    },
+    "Trapondersteuning tot 25 km/u": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pedal assist up to 25 km/h"
+          }
+        }
+      }
+    },
+    "Uit je agenda": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From your calendar"
+          }
+        }
+      }
+    },
+    "Vandaag %@ minuten eerder weg": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave %@ minutes earlier today"
+          }
+        }
+      }
+    },
+    "Vandaag %@ minuten later weg": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave %@ minutes later today"
+          }
+        }
+      }
+    },
+    "Vaste bestemmingen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favourites"
+          }
+        }
+      }
+    },
+    "Verder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue"
+          }
+        }
+      }
+    },
+    "Vergelijk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compare"
+          }
+        }
+      }
+    },
+    "Vergelijking": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparison"
+          }
+        }
+      }
+    },
+    "Vertrek vanaf waar ik nu ben": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave from where I am now"
+          }
+        }
+      }
+    },
+    "Vertrektijd berekenen…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculating departure time…"
+          }
+        }
+      }
+    },
+    "Vertrektijden berekenen…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calculating departure times…"
+          }
+        }
+      }
+    },
+    "Vertrektijden en routes zijn schattingen, geen garantie.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Departure times and routes are estimates, not a guarantee."
+          }
+        }
+      }
+    },
+    "Vertrektijden zijn schattingen. Verkeer, weer en drukte kunnen anders uitpakken.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Departure times are estimates. Traffic, weather and crowds may turn out differently."
+          }
+        }
+      }
+    },
+    "Vertrektijden zijn schattingen; verkeer en weer kunnen anders uitpakken": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Departure times are estimates; traffic and weather may turn out differently"
+          }
+        }
+      }
+    },
+    "Vervoermiddelen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transport modes"
+          }
+        }
+      }
+    },
+    "Vervoermiddelen kiezen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose transport modes"
+          }
+        }
+      }
+    },
+    "Verwijder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        }
+      }
+    },
+    "Verwijder afspraak": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete appointment"
+          }
+        }
+      }
+    },
+    "Verwijder uit vaste bestemmingen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove from favourites"
+          }
+        }
+      }
+    },
+    "Vink aan wat je gebruikt. Je ziet straks alle vertrektijden naast elkaar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tick what you use. You'll see all departure times side by side."
+          }
+        }
+      }
+    },
+    "Voertuig: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vehicle: %@"
+          }
+        }
+      }
+    },
+    "Voetpad of pad": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Footpath or path"
+          }
+        }
+      }
+    },
+    "Volg de route": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Follow the route"
+          }
+        }
+      }
+    },
+    "Voor auto en lopen opent de app Apple Kaarten of Google Maps.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For car and walking the app opens Apple Maps or Google Maps."
+          }
+        }
+      }
+    },
+    "Voor je gaat rijden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before you ride"
+          }
+        }
+      }
+    },
+    "Voordeligst per maand": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Best value per month"
+          }
+        }
+      }
+    },
+    "Voorwaarden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terms"
+          }
+        }
+      }
+    },
+    "Waar moet je op tijd zijn?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where do you need to be on time?"
+          }
+        }
+      }
+    },
+    "Waar vertrek je meestal?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where do you usually leave from?"
+          }
+        }
+      }
+    },
+    "Waarmee ga je op pad?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How do you get around?"
+          }
+        }
+      }
+    },
+    "Weerbronnen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weather sources"
+          }
+        }
+      }
+    },
+    "Weergegevens van Apple Weather. Bekijk de bronnen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weather data from Apple Weather. View the sources."
+          }
+        }
+      }
+    },
+    "Welke scooter heb je?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which scooter do you have?"
+          }
+        }
+      }
+    },
+    "Werk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Work"
+          }
+        }
+      }
+    },
+    "Wijzig": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit"
+          }
+        }
+      }
+    },
+    "Wis gemelde plekken": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear reported spots"
+          }
+        }
+      }
+    },
+    "Wis zoekveld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear search field"
+          }
+        }
+      }
+    },
+    "Zet bij een nieuwe afspraak het sterretje aan om een bestemming te bewaren.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on the star in a new appointment to save a destination."
+          }
+        }
+      }
+    },
+    "Zet je telefoon in een houder en bedien de app niet tijdens het rijden.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put your phone in a holder and don't operate the app while riding."
+          }
+        }
+      }
+    },
+    "Zet je telefoon in een houder en houd hem onderweg niet in je hand. De app spreekt de aanwijzingen uit en berekent vanzelf opnieuw; je hoeft het scherm niet aan te raken.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put your phone in a holder and don't hold it while riding. The app speaks the directions and reroutes by itself; you don't need to touch the screen."
+          }
+        }
+      }
+    },
+    "Zet tempo terug op 1,00": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset pace to 1.00"
+          }
+        }
+      }
+    },
+    "Zoek een adres of plek": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search for an address or place"
+          }
+        }
+      }
+    },
+    "Zoek je thuisadres": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search for your home address"
+          }
+        }
+      }
+    },
+    "Zonder garage telt de app bij vorst 4 minuten bij de auto op om ruiten te krabben.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Without a garage the app adds 4 minutes for the car when it freezes, to scrape the windows."
+          }
+        }
+      }
+    },
+    "Zoveel vaste bestemmingen en herhalende afspraken als je wilt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As many favourites and recurring appointments as you like."
+          }
+        }
+      }
+    },
+    "aankomst over": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "arriving in"
+          }
+        }
+      }
+    },
+    "bèta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "beta"
+          }
+        }
+      }
+    },
+    "daarna %@ om klaar te maken": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "then %@ to get ready"
+          }
+        }
+      }
+    },
+    "deur uit": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "leave"
+          }
+        }
+      }
+    },
+    "deur uit %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "leave %@"
+          }
+        }
+      }
+    },
+    "deur uit over": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "leave in"
+          }
+        }
+      }
+    },
+    "drukte op de weg": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "traffic"
+          }
+        }
+      }
+    },
+    "er zijn om %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "be there at %@"
+          }
+        }
+      }
+    },
+    "klaarmaken %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "get ready %@"
+          }
+        }
+      }
+    },
+    "klaarmaken %@ · deur uit %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "get ready %1$@ · leave %2$@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "klaarmaken %1$@ · deur uit %2$@"
+          }
+        }
+      }
+    },
+    "klaarmaken %@ · stallen %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "get ready %1$@ · parking %2$@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "klaarmaken %1$@ · stallen %2$@"
+          }
+        }
+      }
+    },
+    "morgen %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tomorrow %@"
+          }
+        }
+      }
+    },
+    "precies op tijd": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "exactly on time"
+          }
+        }
+      }
+    },
+    "ruiten krabben": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "scraping windows"
+          }
+        }
+      }
+    },
+    "tijd om te gaan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "time to go"
+          }
+        }
+      }
+    },
+    "vorst, +%@ klaarmaken": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "frost, +%@ get ready"
+          }
+        }
+      }
+    },
+    "wind tegen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "headwind"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

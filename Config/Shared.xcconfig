@@ -1,0 +1,22 @@
+// Gedeelde instellingen voor Nu Weg. Hier staan geen geheimen.
+// Eigen waarden (team, bundle-id, adressen) zet je in Config/Secrets.xcconfig; dat bestand staat niet in git.
+
+// Pas aan naar je eigen bundle-id (App Store Connect) en team.
+APP_BUNDLE_ID = nl.nuweg.app
+APP_GROUP = group.$(APP_BUNDLE_ID)
+DEVELOPMENT_TEAM =
+
+// Tussenstation (Cloudflare Worker) dat de sleutel van de routedienst bewaart. Zonder https://.
+// Leeg = nog niet ingesteld: de app toont dan "Routedienst nog niet ingesteld".
+ROUTE_PROXY_HOST =
+PROXY_CLIENT_ID = nuweg-ios
+
+// Waar privacy.html en voorwaarden.html staan (map docs/, bijvoorbeeld via GitHub Pages). Zonder https://.
+PRIVACY_HOST =
+
+// AdMob. Dit zijn de openbare test-id's van Google; vervang ze in Secrets.xcconfig door je eigen id's voor de release.
+ADMOB_APP_ID = ca-app-pub-3940256099942544~1458002511
+ADMOB_BANNER_ID = ca-app-pub-3940256099942544/2934735716
+ADMOB_INTERSTITIAL_ID = ca-app-pub-3940256099942544/4411468910
+
+#include? "Secrets.xcconfig"

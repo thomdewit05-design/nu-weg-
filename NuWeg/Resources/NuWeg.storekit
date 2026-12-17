@@ -1,0 +1,96 @@
+{
+  "identifier": "A1B2C3D4",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "29.99",
+      "familyShareable": false,
+      "internalID": "6700000003",
+      "localizations": [
+        {
+          "description": "Eén keer betalen, altijd premium",
+          "displayName": "Nu Weg Premium voor altijd",
+          "locale": "nl"
+        },
+        {
+          "description": "Pay once, premium forever",
+          "displayName": "Nu Weg Premium Lifetime",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "nuweg.premium.lifetime",
+      "referenceName": "Premium lifetime",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_locale": "nl",
+    "_storefront": "NLD",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
+    {
+      "id": "21500001",
+      "localizations": [],
+      "name": "Nu Weg Premium",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "14.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "6700000002",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Agenda-koppeling, onbeperkt, lerend tempo, geen advertenties",
+              "displayName": "Nu Weg Premium jaar",
+              "locale": "nl"
+            },
+            {
+              "description": "Calendar link, unlimited, learning pace, no ads",
+              "displayName": "Nu Weg Premium jaar",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "nuweg.premium.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Nu Weg Premium jaar",
+          "subscriptionGroupID": "21500001",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "1.99",
+          "familyShareable": false,
+          "groupNumber": 2,
+          "internalID": "6700000001",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Agenda-koppeling, onbeperkt, lerend tempo, geen advertenties",
+              "displayName": "Nu Weg Premium maand",
+              "locale": "nl"
+            },
+            {
+              "description": "Calendar link, unlimited, learning pace, no ads",
+              "displayName": "Nu Weg Premium maand",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "nuweg.premium.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Nu Weg Premium maand",
+          "subscriptionGroupID": "21500001",
+          "type": "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

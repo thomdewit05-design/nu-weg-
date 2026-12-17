@@ -1,0 +1,54 @@
+{
+  "sourceLanguage": "nl",
+  "strings": {
+    "NSLocationWhenInUseUsageDescription": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu Weg gebruikt je locatie om je huidige plek als vertrekpunt te nemen en om je tijdens een rit de weg te wijzen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu Weg uses your location to take your current position as the starting point and to guide you during a trip."
+          }
+        }
+      }
+    },
+    "NSCalendarsFullAccessUsageDescription": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu Weg leest je agenda om afspraken met een adres vanzelf een vertrektijd te geven. De app schrijft niets in je agenda."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu Weg reads your calendar to give events with an address a departure time automatically. The app never writes to your calendar."
+          }
+        }
+      }
+    },
+    "NSUserTrackingUsageDescription": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Met je toestemming toont Nu Weg advertenties die beter bij je passen. Zonder toestemming zie je algemene advertenties."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With your permission Nu Weg shows ads that suit you better. Without permission you see general ads."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

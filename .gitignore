@@ -1,0 +1,16 @@
+# Xcode
+xcuserdata/
+DerivedData/
+build/
+*.xcuserstate
+.swiftpm/
+.build/
+Package.resolved
+
+# Eigen instellingen en geheimen: nooit in git
+Config/Secrets.xcconfig
+worker/.dev.vars
+worker/node_modules/
+worker/.wrangler/
+
+.DS_Store
