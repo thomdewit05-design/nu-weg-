@@ -1,15 +1,32 @@
-# Rekent proefroutes uit tegen de gepubliceerde kaartgegevens (scripts/route-lab.sh).
-# Bedoeld om routeprofielen te controleren zonder de app te bouwen.
+# Onderzoek en proefroutes tegen de kaartgegevens. Bedoeld om routeprofielen te controleren
+# zonder de app te bouwen.
 name: Proefroutes
 
 on:
   workflow_dispatch:
+    inputs:
+      taak:
+        description: "routes of tags"
+        default: routes
 
 permissions:
   contents: read
 
 jobs:
+  tags:
+    if: inputs.taak == 'tags'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tags tellen in de provincie Utrecht
+        run: |
+          pip install --quiet osmium
+          curl -fsSL --retry 3 --speed-limit 20000 --speed-time 120 -o utrecht.osm.pbf https://download.geofabrik.de/europe/netherlands/utrecht-latest.osm.pbf
+          python3 scripts/tag-stats.py utrecht.osm.pbf
+
   routes:
+    if: inputs.taak != 'tags'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -24,15 +41,3 @@ jobs:
           docker run --rm -u 0 -v "$PWD/data:/data" -w /data ghcr.io/valhalla/valhalla:3.9.2 bash -c '
             valhalla_build_config --mjolnir-tile-extract /data/nederland.tar --mjolnir-tile-dir /data/none > valhalla.json
             bash route-lab.sh' | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: OpenStreetMap-tags langs de N237 (Overpass)
-        continue-on-error: true
-        run: |
-          for point in "52.1015,5.2125" "52.1069,5.1895" "52.1195,5.2790" "52.1340,5.3300"; do
-            echo "== rond $point"
-            curl -s --max-time 60 -G "https://overpass-api.de/api/interpreter" \
-              --data-urlencode "data=[out:json];way(around:35,$point)[highway];out tags;" \
-              | python3 -c 'import json,sys
-          for e in json.load(sys.stdin).get("elements",[]):
-              t=e["tags"]; print("  way %s %-12s %-18s moped=%s mofa=%s bicycle=%s traffic_sign=%s maxspeed=%s motor_vehicle=%s" % (e["id"],t.get("highway"),t.get("name","-")[:18],t.get("moped"),t.get("mofa"),t.get("bicycle"),t.get("traffic_sign"),t.get("maxspeed"),t.get("motor_vehicle")))' || echo "  (Overpass gaf geen antwoord)"
-            sleep 3
-          done
