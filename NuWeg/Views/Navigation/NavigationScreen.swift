@@ -92,6 +92,12 @@ struct NavigationScreen: View {
             }
             // De standaard blauwe lijn van de navigatie vervalt; de app tekent de route zelf.
             .navigationMapViewRouteOverlay { _ in RouteMapLine.none }
+            // In het overzicht bepaalt de app zelf de vrije ruimte rond de route (zie showWholeRoute);
+            // de extra marges van de kaart zouden de route anders veel te klein maken.
+            .navigationMapViewContentInset(NavigationMapViewContentInsetBundle(
+                showcaseLandscape: { _ in .edgeInset(.zero) },
+                showcasePortrait: { _ in .edgeInset(.zero) }
+            ))
             .ignoresSafeArea()
         }
     }
