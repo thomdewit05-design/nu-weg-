@@ -17,18 +17,34 @@ struct WelcomeView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                HStack(spacing: 6) {
-                    ForEach(Step.allCases, id: \.rawValue) { item in
-                        Capsule()
-                            .fill(item.rawValue <= step.rawValue ? Color.accentColor : Color(.systemFill))
-                            .frame(height: 5)
+                HStack(spacing: 12) {
+                    Button {
+                        goBack()
+                    } label: {
+                        Image(systemName: "chevron.left")
+                            .font(.headline)
+                            .frame(width: 40, height: 40)
+                            .background(Color(.secondarySystemGroupedBackground), in: Circle())
                     }
+                    .accessibilityLabel(Text("Terug"))
+                    .opacity(step == .home ? 0 : 1)
+                    .disabled(step == .home)
+
+                    HStack(spacing: 6) {
+                        ForEach(Step.allCases, id: \.rawValue) { item in
+                            Capsule()
+                                .fill(item.rawValue <= step.rawValue ? Color.accentColor : Color(.systemFill))
+                                .frame(height: 5)
+                        }
+                    }
+                    .accessibilityElement()
+                    .accessibilityLabel(Text("Stap \(String(step.rawValue + 1)) van \(String(Step.allCases.count))"))
+
+                    Color.clear.frame(width: 40, height: 40)
                 }
                 .padding(.horizontal, Theme.padding)
-                .padding(.top, 10)
+                .padding(.top, 8)
                 .animation(.easeInOut(duration: 0.3), value: step)
-                .accessibilityElement()
-                .accessibilityLabel(Text("Stap \(String(step.rawValue + 1)) van \(String(Step.allCases.count))"))
 
                 ScrollView {
                     VStack(alignment: .leading, spacing: 20) {
@@ -51,13 +67,7 @@ struct WelcomeView: View {
             }
             .animation(.spring(duration: 0.4), value: step)
             .screenBackground()
-            .toolbar {
-                if step != .home {
-                    ToolbarItem(placement: .topBarLeading) {
-                        Button("Terug") { goBack() }
-                    }
-                }
-            }
+            .toolbar(.hidden, for: .navigationBar)
         }
         .onAppear { ModelStore.ensureProfiles(in: context) }
     }

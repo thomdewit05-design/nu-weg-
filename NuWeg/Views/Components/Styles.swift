@@ -1,8 +1,8 @@
 import SwiftUI
 
-/// Grote knop met volle breedte.
+/// Grote knop met volle breedte. Zonder eigen kleur krijgt hij het blauw van de huisstijl.
 struct PrimaryButtonStyle: ButtonStyle {
-    var color: Color = .accentColor
+    var color: Color?
 
     func makeBody(configuration: Configuration) -> some View {
         PrimaryButtonBody(configuration: configuration, color: color)
@@ -11,16 +11,21 @@ struct PrimaryButtonStyle: ButtonStyle {
     private struct PrimaryButtonBody: View {
         @Environment(\.isEnabled) private var isEnabled
         let configuration: ButtonStyleConfiguration
-        let color: Color
+        let color: Color?
+
+        private var fill: AnyShapeStyle {
+            guard isEnabled else { return AnyShapeStyle(Color(.systemGray3)) }
+            if let color { return AnyShapeStyle(color.gradient) }
+            return AnyShapeStyle(Theme.brandGradient)
+        }
 
         var body: some View {
             configuration.label
                 .font(.headline)
                 .frame(maxWidth: .infinity, minHeight: 56)
                 .foregroundStyle(.white)
-                .background(color.gradient, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-                .shadow(color: color.opacity(isEnabled ? 0.32 : 0), radius: 12, x: 0, y: 6)
-                .opacity(isEnabled ? 1 : 0.45)
+                .background(fill, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .shadow(color: (color ?? Theme.brandColors[1]).opacity(isEnabled ? 0.32 : 0), radius: 12, x: 0, y: 6)
                 .scaleEffect(configuration.isPressed ? 0.97 : 1)
                 .animation(.spring(duration: 0.25), value: configuration.isPressed)
         }

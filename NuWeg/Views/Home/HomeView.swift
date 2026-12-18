@@ -104,8 +104,16 @@ struct HomeView: View {
         }
         .buttonStyle(PressableCardStyle())
         .padding(.bottom, 10)
-        .padding(.top, 6)
+        .padding(.top, 28)
         .frame(maxWidth: .infinity)
+        .background {
+            // De lijst vervaagt onder de knop, zodat de knop los van de inhoud staat.
+            LinearGradient(
+                colors: [Color(.systemGroupedBackground).opacity(0), Color(.systemGroupedBackground)],
+                startPoint: .top, endPoint: .center
+            )
+            .allowsHitTesting(false)
+        }
     }
 
     private var emptyState: some View {

@@ -103,7 +103,7 @@ struct PremiumView: View {
                             }
                         }
                         .buttonStyle(PrimaryButtonStyle())
-                        .disabled(premium.products.isEmpty || premium.purchaseInProgress)
+                        .disabled((premium.products.isEmpty && !DemoMode.isActive) || premium.purchaseInProgress)
 
                         Button("Aankoop herstellen") {
                             Task { await premium.restore() }

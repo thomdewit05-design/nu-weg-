@@ -64,7 +64,11 @@ enum DemoMode {
         }
         if screen.hasSuffix("enroute") {
             first.departedAt = now.addingTimeInterval(-9 * 60)
-            for estimate in first.estimates { estimate.arrival = now.addingTimeInterval(17 * 60) }
+            for estimate in first.estimates {
+                estimate.arrival = now.addingTimeInterval(17 * 60)
+                estimate.leave = now.addingTimeInterval(-9 * 60)
+                estimate.getReady = now.addingTimeInterval(-13 * 60)
+            }
             first.arrival = now.addingTimeInterval(17 * 60)
         }
 

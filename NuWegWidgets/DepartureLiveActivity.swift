@@ -129,7 +129,7 @@ private struct LockScreenView: View {
                     .font(.headline)
                     .foregroundStyle(.white)
                     .frame(width: 40, height: 40)
-                    .background(attributes.mode.color, in: Circle())
+                    .background(attributes.mode.color.gradient, in: Circle())
                 VStack(alignment: .leading, spacing: 2) {
                     Text(verbatim: attributes.title).font(.headline).lineLimit(1)
                     Text("klaarmaken \(TimeText.clock(state.getReady)) · deur uit \(TimeText.clock(state.leave))")
