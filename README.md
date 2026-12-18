@@ -40,8 +40,9 @@ open NuWeg.xcodeproj
    **WeatherKit**, **App Groups** (`group.<jouw bundle id>`) en **Time Sensitive Notifications**.
 6. Sluit je iPhone aan en druk op ▶︎.
 
-Zonder routeproxy werkt alles behalve de reistijden en navigatie voor fiets, scooter en brommobiel.
-Zet daarvoor de proxy op: zie [`worker/README.md`](worker/README.md).
+Routes voor fiets, scooter en brommobiel rekent de app uit **op het toestel zelf**. Daarvoor downloadt
+de app één keer de kaartgegevens van Nederland; die bouwt de workflow *Kaartgegevens bouwen* en zet ze
+bij de release `kaartdata`. Er is geen routedienst, sleutel of account nodig.
 
 ## Wat je zelf moet instellen
 
@@ -49,8 +50,7 @@ Zet daarvoor de proxy op: zie [`worker/README.md`](worker/README.md).
 | --- | --- | --- |
 | Bundle-ID en team | `Config/Secrets.xcconfig` | Ondertekenen |
 | WeatherKit, App Groups, Time Sensitive | Developer-portaal + Xcode | Weer, widget, meldingen |
-| Stadia Maps-account + Cloudflare Worker | `worker/` | Routes en kaart, sleutel blijft geheim |
-| `ROUTE_PROXY_HOST` | `Config/Secrets.xcconfig` | Adres van je worker |
+| Kaartgegevens | Actions → Kaartgegevens bouwen | Routes op het toestel; draait ook elke maand vanzelf |
 | AdMob-app en advertentieblokken | [admob.google.com](https://admob.google.com) → `Secrets.xcconfig` | Advertenties (nu staan Googles test-ID's erin) |
 | Toestemmingsbericht (UMP) | AdMob → Privacy & messaging | Verplicht in de EU |
 | Drie producten | App Store Connect | `nuweg.premium.monthly` €1,99, `nuweg.premium.yearly` €14,99, `nuweg.premium.lifetime` €29,99 |
@@ -96,13 +96,17 @@ Controleer per route of het pad mag voor het gekozen voertuig. Nog niet gedaan.
 Deze punten heb ik zelf ingevuld; zeg het als je het anders wilt.
 
 - **iOS 17 als ondergrens**; AlarmKit (iOS 26) is daarom niet gebruikt. Meldingen zijn tijdgevoelig.
-- **Brommobiel** gebruikt het profiel `low_speed_vehicle` met topsnelheid 45. Niet getest tegen de
-  regels; je kunt het profiel zonder nieuwe app-versie wijzigen in `worker/src/config.js`.
+- **Routes op het toestel**: het routeprogramma Valhalla draait in de app (bibliotheek
+  `valhalla-mobile`, een extra afhankelijkheid naast MapLibre en Ferrostar). De map `worker/` en de
+  workflow *Routeproxy uitrollen* zijn daardoor optioneel.
+- **Brommobiel** gebruikt het autoprofiel met topsnelheid 45 en zonder autosnelwegen, omdat de
+  rekenmotor op het toestel geen brommobielprofiel heeft. Niet getest tegen de regels; autowegen
+  worden mogelijk niet altijd vermeden.
+- **Kaartbeeld** komt van OpenFreeMap en heeft internet nodig. Zonder bereik blijven de
+  aanwijzingen en het herberekenen werken, maar zie je geen kaart.
 - **Soort pad langs de route** komt uit de kaart en onderscheidt niet alle borden (G11, G12a, G13).
   Daarom is de snorfiets bèta en staat de waarschuwing in de app.
 - **Bebouwde kom** wordt geschat uit de maximumsnelheid (50 of lager).
-- **Offline**: de route blijft in het geheugen en loopt door zonder bereik. Kaarttegels vooraf laden
-  staat uit (`prefetchTiles`) tot je de voorwaarden van Stadia Maps hebt nagelezen.
 - **Advertenties**: banner en interstitial; native advertenties zijn niet gebouwd.
 - **Tempofactor** wordt altijd geleerd, maar alleen met premium toegepast.
 - **Taal** wissel je via de iOS-instellingen (de knop in de app opent die).
@@ -122,13 +126,12 @@ NuWeg/
   Resources/   Info.plist, vertalingen, StoreKit-testbestand
 NuWegWidgets/  widget en live-activiteit
 NuWegTests/    unit tests
-worker/        routeproxy (Cloudflare Worker) – hier staat de sleutel, niet in de app
+worker/        optionele routeproxy (Cloudflare Worker); niet nodig nu routes op het toestel worden berekend
 docs/          privacybeleid en voorwaarden (NL + EN)
 ```
 
 ## Veiligheid
 
-- Geen API-sleutel in de code of in de repository. De sleutel van de routedienst staat alleen als
-  geheim in de worker.
+- Geen API-sleutel in de code of in de repository; voor routes is er geen sleutel meer nodig.
 - Tijdens het navigeren: geen advertenties, geen pop-ups, één grote stopknop.
 - De borden en regels op straat gaan altijd voor.
