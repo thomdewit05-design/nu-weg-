@@ -18,7 +18,11 @@ permissions:
 
 env:
   VALHALLA_VERSION: "3.9.2"
-  PBF_URL: https://download.geofabrik.de/europe/netherlands-latest.osm.pbf
+  # Bronnen voor het OpenStreetMap-bestand van Nederland, in volgorde van voorkeur.
+  PBF_URLS: >-
+    https://download.geofabrik.de/europe/netherlands-latest.osm.pbf
+    https://download.openstreetmap.fr/extracts/europe/netherlands-latest.osm.pbf
+    https://ftp.snt.utwente.nl/pub/misc/openstreetmap/netherlands-latest.osm.pbf
 
 jobs:
   build:
@@ -44,7 +48,14 @@ jobs:
       - name: OpenStreetMap-gegevens van Nederland ophalen
         run: |
           mkdir -p data && chmod 777 data
-          curl -fL --retry 3 -o data/nl.osm.pbf "$PBF_URL"
+          for url in $PBF_URLS; do
+            echo "Proberen: $url"
+            if curl -fL --retry 4 --retry-all-errors --retry-delay 15 --connect-timeout 20 -o data/nl.osm.pbf "$url"; then
+              break
+            fi
+            rm -f data/nl.osm.pbf
+          done
+          test -s data/nl.osm.pbf
           ls -lh data
 
       - name: Routegegevens bouwen
