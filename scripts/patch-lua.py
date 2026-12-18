@@ -23,6 +23,12 @@ RULES = {
     kv["moped"] = "yes"
   end
 ''',
+    # Rijbaan met alleen een snorfietsverbod (mofa=no): dat geldt niet voor de bromfiets.
+    "roadmofa": '''
+  if kv["highway"] ~= "cycleway" and kv["moped"] == nil and kv["mofa"] ~= nil then
+    kv["mofa"] = nil
+  end
+''',
     # Rijbaan met brommerverbod: toch toelaten.
     "roads": '''
   if kv["highway"] ~= "cycleway" and kv["highway"] ~= "path" and kv["highway"] ~= "footway" and kv["highway"] ~= "pedestrian" then

@@ -58,7 +58,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [stock, untagged, g11, roads, "untagged+g11", "untagged+g11+roads"]
+        variant: [roadmofa, roads]
     steps:
       - uses: actions/checkout@v4
       - name: Tegels bouwen met variant ${{ matrix.variant }} en proefroutes berekenen
