@@ -71,6 +71,12 @@ struct NavigationScreen: View {
 
     @ViewBuilder private var map: some View {
         if let styleURL = AppConfig.mapStyleURL(dark: colorScheme == .dark) {
+            let line = RouteMapLine(
+                points: engine.routePoints,
+                segments: engine.surfaces?.segments ?? [],
+                travelledMeters: engine.travelledMeters,
+                dark: colorScheme == .dark
+            )
             NavigationMapView(
                 styleURL: styleURL,
                 camera: $engine.camera,
@@ -81,14 +87,11 @@ struct NavigationScreen: View {
                     }
                 }
             ) {
-                // Vooraf: de route als lijn. Tijdens het rijden tekent de navigatie hem zelf.
-                if engine.phase == .overview, let route = engine.previewRoute {
-                    RouteStyleLayer(
-                        polyline: MLNPolylineFeature(coordinates: route.geometry.map(\.clLocationCoordinate2D)),
-                        identifier: "preview-route"
-                    )
-                }
+                // De route in de kleur van de soort weg, met begin- en eindpunt.
+                line.layers
             }
+            // De standaard blauwe lijn van de navigatie vervalt; de app tekent de route zelf.
+            .navigationMapViewRouteOverlay { _ in RouteMapLine.none }
             .ignoresSafeArea()
         }
     }
@@ -213,6 +216,21 @@ struct RouteOverviewPanel: View {
 
             Spacer()
 
+            // Brengt de hele route terug in beeld nadat je de kaart verschoven hebt.
+            Button {
+                engine.showWholeRoute()
+            } label: {
+                Image(systemName: "arrow.up.left.and.arrow.down.right")
+                    .font(.headline)
+                    .foregroundStyle(.primary)
+                    .frame(width: 44, height: 44)
+                    .background(.thickMaterial, in: Circle())
+                    .shadow(color: .black.opacity(0.12), radius: 8, y: 3)
+            }
+            .accessibilityLabel(Text("Toon de hele route"))
+            .frame(maxWidth: .infinity, alignment: .trailing)
+            .padding(.horizontal, 16)
+
             VStack(alignment: .leading, spacing: 14) {
                 Text(verbatim: engine.request.destinationName)
                     .font(.title2.bold())
@@ -256,6 +274,7 @@ struct RouteOverviewPanel: View {
             .padding(20)
             .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
             .shadow(color: .black.opacity(0.18), radius: 18, y: 6)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { engine.overviewPanelResized(to: $0) }
             .padding(12)
         }
     }
@@ -271,13 +290,112 @@ extension PathSurface {
         }
     }
 
-    var color: Color {
+    /// Eén kleur per soort weg, gelijk op de kaart, in de balk en in de legenda.
+    var uiColor: UIColor {
         switch self {
-        case .cyclePath: .red
-        case .sharedMopedPath: .blue
-        case .carriageway: .gray
-        case .other: .brown
+        case .cyclePath: UIColor(red: 0.90, green: 0.22, blue: 0.21, alpha: 1)
+        case .sharedMopedPath: UIColor(red: 0.13, green: 0.47, blue: 0.95, alpha: 1)
+        case .carriageway: UIColor(red: 0.36, green: 0.40, blue: 0.52, alpha: 1)
+        case .other: UIColor(red: 0.85, green: 0.55, blue: 0.13, alpha: 1)
         }
+    }
+
+    var color: Color { Color(uiColor: uiColor) }
+}
+
+// MARK: Route op de kaart
+
+/// De routelijn op de kaart: per soort weg een eigen kleur, een rand eromheen zodat hij op elke
+/// ondergrond opvalt, het gereden deel grijs, en een duidelijk begin- en eindpunt.
+struct RouteMapLine {
+    let points: [GeoPoint]
+    let segments: [RouteSegment]
+    let travelledMeters: Double
+    let dark: Bool
+
+    /// Lege laag, om de standaardlijn van de navigatie uit te zetten.
+    struct Empty: StyleLayerCollection {
+        var layers: [StyleLayerDefinition] { [] }
+    }
+
+    static let none = Empty()
+
+    private static let brand = UIColor(red: 0.03, green: 0.50, blue: 0.50, alpha: 1)
+    private static let lineStops: [Double: Double] = [8: 4, 12: 5.5, 15: 8, 18: 18]
+    private static let casingStops: [Double: Double] = [8: 7, 12: 9, 15: 12.5, 18: 25]
+
+    @MapViewContentBuilder var layers: [StyleLayerDefinition] {
+        let coordinates = points.map(Self.coordinate)
+        if coordinates.count >= 2 {
+            let slices = RouteLineSlicer.slices(points: points, segments: segments, fromMeters: travelledMeters)
+            let whole = ShapeSource(identifier: "nw-route-source") {
+                MLNPolylineFeature(coordinates: coordinates)
+            }
+
+            // Rand om de hele route, ook om het gereden deel.
+            line("nw-route-casing", source: whole, color: dark ? UIColor(white: 0.08, alpha: 1) : .white, stops: Self.casingStops)
+            if slices.isEmpty {
+                // Nog geen padsoorten bekend: de route in de huiskleur.
+                line("nw-route-plain", source: whole, color: Self.brand, stops: Self.lineStops)
+            } else {
+                // Het gereden deel blijft grijs zichtbaar onder de gekleurde rest.
+                line("nw-route-travelled", source: whole, color: dark ? UIColor(white: 0.45, alpha: 1) : UIColor(white: 0.66, alpha: 1), stops: Self.lineStops)
+                for surface in PathSurface.allCases {
+                    let parts = slices.filter { $0.surface == surface }
+                    if !parts.isEmpty {
+                        line(
+                            "nw-route-\(surface.rawValue)",
+                            source: ShapeSource(identifier: "nw-route-\(surface.rawValue)-source") {
+                                parts.map { MLNPolylineFeature(coordinates: $0.points.map(Self.coordinate)) }
+                            },
+                            color: surface.uiColor,
+                            stops: Self.lineStops
+                        )
+                    }
+                }
+            }
+
+            // Beginpunt: witte stip met groene rand. Eindpunt: grote groene stip met witte kern.
+            let start = ShapeSource(identifier: "nw-route-start-source") {
+                MLNPointFeature(coordinate: coordinates[0])
+            }
+            let end = ShapeSource(identifier: "nw-route-end-source") {
+                MLNPointFeature(coordinate: coordinates[coordinates.count - 1])
+            }
+            if travelledMeters <= 0 {
+                CircleStyleLayer(identifier: "nw-route-start", source: start)
+                    .radius(6)
+                    .color(.white)
+                    .strokeWidth(4)
+                    .strokeColor(Self.brand)
+            }
+            CircleStyleLayer(identifier: "nw-route-end-halo", source: end)
+                .radius(13)
+                .color(Self.brand)
+                .strokeWidth(3)
+                .strokeColor(.white)
+            CircleStyleLayer(identifier: "nw-route-end", source: end)
+                .radius(4.5)
+                .color(.white)
+        }
+    }
+
+    private func line(_ identifier: String, source: ShapeSource, color: UIColor, stops: [Double: Double]) -> LineStyleLayer {
+        LineStyleLayer(identifier: identifier, source: source)
+            .lineCap(.round)
+            .lineJoin(.round)
+            .lineColor(color)
+            .lineWidth(
+                interpolatedBy: .zoomLevel,
+                curveType: .exponential,
+                parameters: NSExpression(forConstantValue: 1.5),
+                stops: NSExpression(forConstantValue: stops)
+            )
+            .renderBelow(.symbols)
+    }
+
+    private static func coordinate(_ point: GeoPoint) -> CLLocationCoordinate2D {
+        CLLocationCoordinate2D(latitude: point.latitude, longitude: point.longitude)
     }
 }
 
@@ -332,11 +450,16 @@ struct DrivingOverlay: View {
                 VStack(alignment: .leading, spacing: 8) {
                     VehicleChip(mode: engine.request.mode)
                     if let segment = engine.currentSegment {
-                        Text(verbatim: segment.surface.localizedName)
-                            .font(.subheadline.weight(.semibold))
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 6)
-                            .background(.thickMaterial, in: Capsule())
+                        // Dezelfde kleur als dit stuk van de routelijn.
+                        HStack(spacing: 8) {
+                            Circle().fill(segment.surface.color).frame(width: 12, height: 12)
+                            Text(verbatim: segment.surface.localizedName)
+                        }
+                        .font(.subheadline.weight(.semibold))
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 6)
+                        .background(.thickMaterial, in: Capsule())
+                        .accessibilityElement(children: .combine)
                     }
                 }
                 Spacer()
@@ -349,7 +472,31 @@ struct DrivingOverlay: View {
 
             Spacer()
 
+            // Alleen zichtbaar als je de kaart zelf verschoven hebt. Aanraken hoeft niet:
+            // na een paar seconden rijdt de kaart vanzelf weer mee.
+            if !engine.isFollowing {
+                Button {
+                    engine.recenter()
+                } label: {
+                    Label("Volg mij weer", systemImage: "location.fill")
+                        .font(.headline)
+                        .padding(.horizontal, 18)
+                        .frame(minHeight: 48)
+                        .foregroundStyle(.white)
+                        .background(Theme.brandGradient, in: Capsule())
+                        .shadow(color: .black.opacity(0.22), radius: 10, y: 3)
+                }
+                .frame(maxWidth: .infinity, alignment: .trailing)
+                .transition(.opacity)
+            }
+
             bottomPanel
+        }
+        .animation(.easeInOut(duration: 0.2), value: engine.isFollowing)
+        .task(id: engine.isFollowing) {
+            guard !engine.isFollowing else { return }
+            try? await Task.sleep(for: .seconds(8))
+            if !Task.isCancelled { engine.recenter() }
         }
         .padding(.horizontal, 12)
         .padding(.top, 8)

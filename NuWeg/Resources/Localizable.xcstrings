@@ -2323,6 +2323,16 @@
         }
       }
     },
+    "Toon de hele route": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show the whole route"
+          }
+        }
+      }
+    },
     "Trapondersteuning tot 25 km/u": {
       "localizations": {
         "en": {
@@ -2569,6 +2579,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Follow the route"
+          }
+        }
+      }
+    },
+    "Volg mij weer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Follow me again"
           }
         }
       }

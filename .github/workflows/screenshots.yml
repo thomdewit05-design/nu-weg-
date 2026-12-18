@@ -46,20 +46,22 @@ jobs:
           xcrun simctl bootstatus "$DEVICE" -b
           xcrun simctl install "$DEVICE" "$app"
           xcrun simctl status_bar "$DEVICE" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+          xcrun simctl privacy "$DEVICE" grant location "$bundle" || true
           mkdir shots
           shoot() { # naam, scherm
             xcrun simctl terminate "$DEVICE" "$bundle" 2>/dev/null || true
             xcrun simctl launch "$DEVICE" "$bundle" -NWDemo "$2" -AppleLanguages "(nl)" -AppleLocale nl_NL
-            sleep 7
+            # De kaart heeft tijd nodig om te laden.
+            if [ "$2" = navigation ]; then sleep 20; else sleep 7; fi
             xcrun simctl io "$DEVICE" screenshot "shots/$1.png"
           }
           xcrun simctl ui "$DEVICE" appearance light
           for screen in home home-ready home-go home-enroute comparison countdown countdown-ready countdown-go countdown-enroute \
-                        newtrip newtrip-empty premium settings welcome welcome-1 welcome-2 welcome-3; do
+                        newtrip newtrip-empty premium settings welcome welcome-1 welcome-2 welcome-3 navigation; do
             shoot "licht-$screen" "$screen"
           done
           xcrun simctl ui "$DEVICE" appearance dark
-          for screen in home comparison countdown newtrip premium settings welcome-1; do
+          for screen in home comparison countdown newtrip premium settings welcome-1 navigation; do
             shoot "donker-$screen" "$screen"
           done
           cd shots && zip -q ../schermafbeeldingen.zip *.png

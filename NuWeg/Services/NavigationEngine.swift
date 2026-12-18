@@ -53,6 +53,8 @@ final class NavigationEngine {
     private(set) var previewRoute: Route?
     private(set) var routeSummary: ValhallaAPI.RouteSummary?
     private(set) var surfaces: RouteSurfaceSummary?
+    /// De routelijn voor het overzicht vooraf.
+    private(set) var previewPoints: [GeoPoint] = []
     private(set) var isOffline = false
     private(set) var avoidedConfirmation = false
     var camera: MapViewCamera = .default()
@@ -67,6 +69,8 @@ final class NavigationEngine {
     @ObservationIgnored private var pathMonitor: NWPathMonitor?
     @ObservationIgnored private var startedAt: Date?
     @ObservationIgnored private var totalRouteMeters: Double = 0
+    /// Hoogte van het paneel onderaan het overzicht; de route past in het vrije deel erboven.
+    @ObservationIgnored private var overviewPanelHeight: CGFloat = 320
 
     init(request: NavigationRequest) {
         self.request = request
@@ -84,6 +88,12 @@ final class NavigationEngine {
     /// Controleert de limieten, bepaalt de huidige plek en haalt de route op.
     func prepare(isPremium: Bool) async {
         phase = .preparing
+        #if DEBUG
+        if DemoMode.isActive {
+            loadDemoRoute()
+            return
+        }
+        #endif
         guard MapDataFiles.isInstalled else {
             phase = .failed(.notConfigured)
             return
@@ -159,8 +169,9 @@ final class NavigationEngine {
                 return
             }
             previewRoute = route
+            previewPoints = route.geometry.map { GeoPoint(latitude: $0.lat, longitude: $0.lng) }
             totalRouteMeters = route.distance
-            fitCamera(to: route)
+            showWholeRoute()
             phase = .overview
         } catch let error as RouteServiceError {
             switch error {
@@ -193,9 +204,41 @@ final class NavigationEngine {
         )
     }
 
-    private func fitCamera(to route: Route) {
-        let latitudes = route.geometry.map(\.lat)
-        let longitudes = route.geometry.map(\.lng)
+    // MARK: Kaartbeeld
+
+    /// De routelijn die nu geldt: tijdens het rijden die van de navigatie (ook na herberekenen).
+    var routePoints: [GeoPoint] {
+        if phase == .navigating, let geometry = navigationState?.routeGeometry, !geometry.isEmpty {
+            return geometry.map { GeoPoint(latitude: $0.lat, longitude: $0.lng) }
+        }
+        return previewPoints
+    }
+
+    /// Hoeveel meter van de route er al op zit.
+    var travelledMeters: Double {
+        guard phase == .navigating, let progress else { return 0 }
+        return max(0, totalRouteMeters - progress.distanceRemaining)
+    }
+
+    /// Volgt de kaart je positie? Na zelf schuiven niet meer.
+    var isFollowing: Bool {
+        switch camera.state {
+        case .trackingUserLocation, .trackingUserLocationWithHeading, .trackingUserLocationWithCourse: true
+        default: false
+        }
+    }
+
+    /// Terug naar meerijden met je positie.
+    func recenter() {
+        guard phase == .navigating else { return }
+        camera = navigationCamera
+    }
+
+    /// Zet de hele route in beeld, in het vrije deel tussen de knoppen boven en het paneel onder.
+    func showWholeRoute() {
+        let points = routePoints
+        let latitudes = points.map(\.latitude)
+        let longitudes = points.map(\.longitude)
         guard let south = latitudes.min(), let north = latitudes.max(),
               let west = longitudes.min(), let east = longitudes.max()
         else { return }
@@ -204,9 +247,42 @@ final class NavigationEngine {
                 sw: CLLocationCoordinate2D(latitude: south, longitude: west),
                 ne: CLLocationCoordinate2D(latitude: north, longitude: east)
             ),
-            edgePadding: UIEdgeInsets(top: 80, left: 40, bottom: 320, right: 40)
+            edgePadding: UIEdgeInsets(top: 150, left: 56, bottom: overviewPanelHeight + 90, right: 56)
         )
     }
+
+    /// Het paneel onderaan is van hoogte veranderd (bijvoorbeeld omdat de padsoorten binnen zijn).
+    func overviewPanelResized(to height: CGFloat) {
+        guard abs(height - overviewPanelHeight) > 4 else { return }
+        overviewPanelHeight = height
+        if phase == .overview { showWholeRoute() }
+    }
+
+    #if DEBUG
+    /// Voorbeeldroute voor schermafbeeldingen; rekent niets uit en start geen navigatie.
+    private func loadDemoRoute() {
+        let points = [
+            (52.0907, 5.1214), (52.0928, 5.1262), (52.0946, 5.1330), (52.0972, 5.1412), (52.0996, 5.1482),
+            (52.1042, 5.1640), (52.1090, 5.1782), (52.1118, 5.2100), (52.1150, 5.2480), (52.1190, 5.2850),
+            (52.1262, 5.3160), (52.1345, 5.3450), (52.1420, 5.3662), (52.1475, 5.3725), (52.1538, 5.3731),
+        ].map { GeoPoint(latitude: $0.0, longitude: $0.1) }
+        previewPoints = points
+        let total = zip(points, points.dropFirst()).reduce(0) { $0 + Geo.distanceMeters(from: $1.0, to: $1.1) }
+        totalRouteMeters = total
+        routeSummary = ValhallaAPI.RouteSummary(durationSeconds: total / 1000 / 38 * 3600, distanceMeters: total, geometry: "")
+        let parts: [(Double, PathSurface, Int?)] = [
+            (0.08, .carriageway, 30), (0.22, .sharedMopedPath, 40), (0.14, .carriageway, 45),
+            (0.34, .sharedMopedPath, 40), (0.07, .cyclePath, 30), (0.15, .carriageway, 30),
+        ]
+        var start = 0.0
+        surfaces = RouteSurfaceSummary(segments: parts.map { part in
+            defer { start += part.0 * total }
+            return RouteSegment(startMeters: start, endMeters: start + part.0 * total, surface: part.1, speedLimitKmh: part.2)
+        })
+        showWholeRoute()
+        phase = .overview
+    }
+    #endif
 
     /// Een route (eerste of herberekend) is binnen: overzicht van de padsoorten ophalen.
     private func routeLoaded(_ summary: ValhallaAPI.RouteSummary, costing: String) {

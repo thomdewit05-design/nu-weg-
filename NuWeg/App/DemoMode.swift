@@ -93,6 +93,11 @@ enum DemoMode {
             router.newTripDestinationID = work.id
             router.showNewTrip = true
         case "newtrip-empty": router.showNewTrip = true
+        case "navigation":
+            router.navigation = NavigationRequest(
+                tripID: nil, mode: .moped,
+                destination: GeoPoint(latitude: 52.1538, longitude: 5.3731), destinationName: "Werk"
+            )
         default: break
         }
     }
