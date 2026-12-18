@@ -63,7 +63,7 @@ bij de release `kaartdata`. Er is geen routedienst, sleutel of account nodig.
 | --- | --- | --- |
 | 1 Basis | Welkom, thuisadres, vervoermiddelen, opslag | Eerste start doorlopen; app sluiten en openen: alles staat er nog |
 | 2 Rekenmodel | `Calculator/` + unit tests | ⌘U in Xcode, of `swift test` |
-| 3 Reistijden | Auto/lopen via Apple Kaarten, rest via de proxy | Nieuwe afspraak → vergelijkingsscherm toont alle tijden |
+| 3 Reistijden | Auto/lopen via Apple Kaarten, rest op het toestel berekend | Nieuwe afspraak → vergelijkingsscherm toont alle tijden |
 | 4 Weer | Wind tegen, regen, vorst | Afspraak op een winderige dag: regel "wind tegen" onder de fiets |
 | 5 Meldingen | 3 meldingen per afspraak | Afspraak over 15 minuten maken en de app sluiten |
 | 6 Live-activiteit en widget | Aftelklok op vergrendelscherm, widget | Vervoermiddel kiezen → vergrendelscherm; widget toevoegen |
