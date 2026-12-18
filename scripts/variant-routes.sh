@@ -25,3 +25,17 @@ pair "Utrecht-Zeist" "$UTR" "$ZST"
 pair "Woerden-Utrecht" "$WRD" "$UTR"
 pair "Amersfoort-Veenendaal" "$AMF" "$VNL"
 pair "Breukelen-Utrecht" "$BRK" "$UTR"
+# Legt de bromfietsroutes per wegvak vast, zodat de tags nagekeken kunnen worden.
+trace() { # naam, van, naar
+  valhalla_service valhalla.json route "{\"locations\":[$2,$3],\"costing\":\"motor_scooter\",\"costing_options\":{\"motor_scooter\":{\"top_speed\":45,\"use_primary\":0.5}},\"units\":\"kilometers\"}" 2>/dev/null > /tmp/r.json
+  python3 - <<'PY'
+import json
+d = json.load(open("/tmp/r.json"))
+json.dump({"encoded_polyline": d["trip"]["legs"][0]["shape"], "shape_match": "map_snap", "costing": "motor_scooter", "units": "kilometers",
+           "filters": {"attributes": ["edge.way_id", "edge.length"], "action": "include"}}, open("/tmp/t.json", "w"))
+PY
+  valhalla_service valhalla.json trace_attributes "$(cat /tmp/t.json)" 2>/dev/null > "/data/moped-$1.json"
+}
+trace amersfoort-utrecht "$AMF" "$UTR"
+trace woerden-utrecht "$WRD" "$UTR"
+trace amersfoort-veenendaal "$AMF" "$VNL"

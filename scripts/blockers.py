@@ -39,7 +39,7 @@ def moped_allowed(tags):
     return True
 
 
-KEYS = ("highway", "moped", "mofa", "bicycle", "traffic_sign", "maxspeed", "motor_vehicle", "vehicle", "access", "name")
+KEYS = ("highway", "moped", "mofa", "bicycle", "traffic_sign", "maxspeed", "motor_vehicle", "vehicle", "access", "name", "cycleway", "cycleway:both", "cycleway:right", "cycleway:left", "sidewalk", "motorroad", "lanes", "ref")
 for path, edges in routes.items():
     total = sum(e["length"] for e in edges)
     blocked = 0.0

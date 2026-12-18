@@ -58,7 +58,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [roadmofa, roads]
+        variant: [roads]
     steps:
       - uses: actions/checkout@v4
       - name: Tegels bouwen met variant ${{ matrix.variant }} en proefroutes berekenen
@@ -70,3 +70,5 @@ jobs:
           cp scripts/variant-routes.sh data/
           echo "VARIANT ${{ matrix.variant }}"
           docker run --rm -u 0 -v "$PWD/data:/data" -w /data ghcr.io/valhalla/valhalla:3.9.2 bash variant-routes.sh | sed "s/^/[${{ matrix.variant }}] /"
+          pip install --quiet osmium
+          python3 scripts/blockers.py data/area.osm.pbf data/moped-*.json
