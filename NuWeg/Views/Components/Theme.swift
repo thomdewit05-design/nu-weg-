@@ -12,6 +12,9 @@ enum Theme {
     static let warning = Color(red: 0.95, green: 0.55, blue: 0.10)
     static let success = Color(red: 0.10, green: 0.62, blue: 0.42)
 
+    /// De steunkleur voor knoppen, links en markeringen; licht en donker staan in de kleurenset.
+    static let accent = Color("AccentColor")
+
     /// Het groen van het app-icoon.
     static let brandColors = [Color(red: 0.12, green: 0.76, blue: 0.58), Color(red: 0.03, green: 0.44, blue: 0.50)]
 
@@ -74,7 +77,7 @@ extension View {
             ZStack(alignment: .top) {
                 Color(.systemGroupedBackground)
                 LinearGradient(
-                    colors: [Color.accentColor.opacity(0.16), Color.accentColor.opacity(0)],
+                    colors: [Theme.accent.opacity(0.16), Theme.accent.opacity(0)],
                     startPoint: .top, endPoint: .bottom
                 )
                 .frame(height: 340)
@@ -94,7 +97,7 @@ extension View {
             )
             .overlay(
                 RoundedRectangle(cornerRadius: Theme.radius, style: .continuous)
-                    .strokeBorder(highlighted ? Color.accentColor : Color.primary.opacity(0.05), lineWidth: highlighted ? 2 : 1)
+                    .strokeBorder(highlighted ? Theme.accent : Color.primary.opacity(0.05), lineWidth: highlighted ? 2 : 1)
             )
     }
 
@@ -134,7 +137,7 @@ struct SectionTitle: View {
 /// Klein gekleurd label, zoals "Laatst weg" of "Premium".
 struct Pill: View {
     let text: LocalizedStringKey
-    var color: Color = .accentColor
+    var color: Color = Theme.accent
     var filled = false
 
     var body: some View {
@@ -150,7 +153,7 @@ struct Pill: View {
 /// Pictogram in een gekleurd vierkantje met ronde hoeken, zoals in iOS-instellingen.
 struct IconTile: View {
     let symbol: String
-    var color: Color = .accentColor
+    var color: Color = Theme.accent
     var size: CGFloat = 32
 
     var body: some View {
@@ -187,7 +190,7 @@ struct JourneyTimeline: View {
     var departedAt: Date?
     var onDark = false
 
-    private var active: Color { onDark ? .white : .accentColor }
+    private var active: Color { onDark ? .white : Theme.accent }
     private var inactive: Color { onDark ? .white.opacity(0.3) : Color(.systemFill) }
 
     var body: some View {

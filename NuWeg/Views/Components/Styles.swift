@@ -37,9 +37,9 @@ struct SecondaryButtonStyle: ButtonStyle {
         configuration.label
             .font(.headline)
             .frame(maxWidth: .infinity, minHeight: 56)
-            .foregroundStyle(Color.accentColor)
+            .foregroundStyle(Theme.accent)
             .background(
-                Color.accentColor.opacity(configuration.isPressed ? 0.24 : 0.13),
+                Theme.accent.opacity(configuration.isPressed ? 0.24 : 0.13),
                 in: RoundedRectangle(cornerRadius: 18, style: .continuous)
             )
             .scaleEffect(configuration.isPressed ? 0.97 : 1)

@@ -40,7 +40,7 @@ struct PlaceSearchField: View {
             )
             .overlay(
                 RoundedRectangle(cornerRadius: Theme.smallRadius, style: .continuous)
-                    .strokeBorder(focused ? Color.accentColor : Color.primary.opacity(0.05), lineWidth: focused ? 2 : 1)
+                    .strokeBorder(focused ? Theme.accent : Color.primary.opacity(0.05), lineWidth: focused ? 2 : 1)
             )
             .animation(.easeInOut(duration: 0.2), value: focused)
 
@@ -53,7 +53,7 @@ struct PlaceSearchField: View {
                             HStack(spacing: 12) {
                                 Image(systemName: "mappin.circle.fill")
                                     .font(.title2)
-                                    .foregroundStyle(Color.accentColor.opacity(0.85))
+                                    .foregroundStyle(Theme.accent.opacity(0.85))
                                     .accessibilityHidden(true)
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(verbatim: suggestion.title)

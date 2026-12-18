@@ -27,7 +27,7 @@ struct PremiumView: View {
                             .opacity(0.9)
                     }
                     .frame(maxWidth: .infinity)
-                    .heroCard(Theme.brandGradient, shadow: .accentColor, padding: 26)
+                    .heroCard(Theme.brandGradient, shadow: Theme.accent, padding: 26)
 
                     VStack(alignment: .leading, spacing: 18) {
                         benefit("calendar.badge.clock", Color(red: 0.92, green: 0.30, blue: 0.32), "Agenda-koppeling", "Afspraken met een adres krijgen vanzelf een vertrektijd.")
@@ -184,7 +184,7 @@ struct PlanCard: View {
         HStack(spacing: 12) {
             Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                 .font(.title2)
-                .foregroundStyle(isSelected ? Color.accentColor : Color(.tertiaryLabel))
+                .foregroundStyle(isSelected ? Theme.accent : Color(.tertiaryLabel))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 8) {

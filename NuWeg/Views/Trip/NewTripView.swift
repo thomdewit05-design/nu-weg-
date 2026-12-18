@@ -138,7 +138,7 @@ struct NewTripView: View {
 
     private func chosen(name: String, address: String, isFavorite: Bool, onClear: @escaping () -> Void) -> some View {
         HStack(spacing: 12) {
-            IconTile(symbol: isFavorite ? "star.fill" : "mappin", color: isFavorite ? Theme.signal : .accentColor, size: 40)
+            IconTile(symbol: isFavorite ? "star.fill" : "mappin", color: isFavorite ? Theme.signal : Theme.accent, size: 40)
             VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: name).font(.headline)
                 Text(verbatim: address).font(.subheadline).foregroundStyle(.secondary)

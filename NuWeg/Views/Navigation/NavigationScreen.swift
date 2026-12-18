@@ -548,7 +548,7 @@ struct TermsSheet: View {
 
     private func rule(_ symbol: String, _ text: LocalizedStringKey) -> some View {
         HStack(alignment: .top, spacing: 14) {
-            IconTile(symbol: symbol, color: .accentColor, size: 38)
+            IconTile(symbol: symbol, color: Theme.accent, size: 38)
             Text(text).frame(maxWidth: .infinity, alignment: .leading)
         }
     }

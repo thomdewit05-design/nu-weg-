@@ -33,7 +33,7 @@ struct WelcomeView: View {
                     HStack(spacing: 6) {
                         ForEach(Step.allCases, id: \.rawValue) { item in
                             Capsule()
-                                .fill(item.rawValue <= step.rawValue ? Color.accentColor : Color(.systemFill))
+                                .fill(item.rawValue <= step.rawValue ? Theme.accent : Color(.systemFill))
                                 .frame(height: 5)
                         }
                     }
@@ -130,7 +130,7 @@ struct WelcomeView: View {
             )
             VStack(alignment: .leading, spacing: 16) {
                 point("Meldingen gaan af, ook als de app dicht is", symbol: "bell.fill", color: TripPhase.go.tint)
-                point("Een aftelklok op je vergrendelscherm", symbol: "timer", color: .accentColor)
+                point("Een aftelklok op je vergrendelscherm", symbol: "timer", color: Theme.accent)
                 point("Vertrektijden zijn schattingen; verkeer en weer kunnen anders uitpakken", symbol: "info", color: Color(.systemGray))
             }
             .card()
@@ -151,7 +151,7 @@ struct WelcomeView: View {
                 .foregroundStyle(.white)
                 .frame(width: 72, height: 72)
                 .background(Theme.brandGradient, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-                .shadow(color: Color.accentColor.opacity(0.35), radius: 14, x: 0, y: 8)
+                .shadow(color: Theme.accent.opacity(0.35), radius: 14, x: 0, y: 8)
                 .padding(.bottom, 6)
                 .accessibilityHidden(true)
             Text(title).font(.largeTitle.bold())
@@ -338,7 +338,7 @@ struct VehiclePicker: View {
     private func checkmark(_ isOn: Bool) -> some View {
         Image(systemName: isOn ? "checkmark.circle.fill" : "circle")
             .font(.title2)
-            .foregroundStyle(isOn ? Color.accentColor : Color(.tertiaryLabel))
+            .foregroundStyle(isOn ? Theme.accent : Color(.tertiaryLabel))
             .contentTransition(.symbolEffect(.replace))
             .accessibilityHidden(true)
     }

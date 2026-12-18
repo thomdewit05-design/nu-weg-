@@ -34,7 +34,7 @@ struct RootView: View {
                 }
             }
         }
-        .tint(.accentColor)
+        .tint(Theme.accent)
         .fontDesign(.rounded)
     }
 }

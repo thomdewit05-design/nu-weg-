@@ -49,7 +49,7 @@ struct SettingsView: View {
                 Button {
                     editingVehicles = true
                 } label: {
-                    SettingsLabel("Vervoermiddelen kiezen", symbol: "plus", color: .accentColor)
+                    SettingsLabel("Vervoermiddelen kiezen", symbol: "plus", color: Theme.accent)
                 }
             }
 
@@ -69,7 +69,7 @@ struct SettingsView: View {
                         Text(verbatim: homes.first?.address ?? String(localized: "Niet ingesteld"))
                             .lineLimit(1)
                     } label: {
-                        SettingsLabel("Thuisadres", symbol: "house.fill", color: .accentColor)
+                        SettingsLabel("Thuisadres", symbol: "house.fill", color: Theme.accent)
                     }
                 }
                 .foregroundStyle(.primary)
@@ -141,7 +141,7 @@ struct SettingsView: View {
             Section {
                 if let url = AppConfig.privacyURL {
                     Link(destination: url) {
-                        SettingsLabel("Privacybeleid", symbol: "hand.raised.fill", color: .accentColor)
+                        SettingsLabel("Privacybeleid", symbol: "hand.raised.fill", color: Theme.accent)
                     }
                     .foregroundStyle(.primary)
                 }

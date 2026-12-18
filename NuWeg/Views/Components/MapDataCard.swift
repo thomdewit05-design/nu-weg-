@@ -24,7 +24,7 @@ struct MapDataCard: View {
             switch store.state {
             case .missing, .failed:
                 HStack(spacing: 12) {
-                    IconTile(symbol: "map.fill", color: .accentColor, size: plain ? 32 : 40)
+                    IconTile(symbol: "map.fill", color: Theme.accent, size: plain ? 32 : 40)
                     Text("Kaartgegevens nodig").font(.headline)
                 }
                 Text("Voor fiets, scooter en brommobiel rekent de app de route uit op je toestel. Download daarvoor één keer de kaartgegevens van Nederland. Daarna werkt het ook zonder internet.")
@@ -51,11 +51,11 @@ struct MapDataCard: View {
 
             case let .downloading(progress):
                 HStack(spacing: 12) {
-                    IconTile(symbol: "arrow.down", color: .accentColor, size: plain ? 32 : 40)
+                    IconTile(symbol: "arrow.down", color: Theme.accent, size: plain ? 32 : 40)
                     Text("Kaartgegevens downloaden…").font(.headline)
                 }
                 ProgressView(value: progress)
-                    .tint(.accentColor)
+                    .tint(Theme.accent)
                 HStack {
                     Text(verbatim: "\(Int(progress * 100))%")
                         .font(.subheadline.monospacedDigit())

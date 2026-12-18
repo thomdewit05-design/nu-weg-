@@ -100,7 +100,7 @@ struct HomeView: View {
                 .frame(height: 52)
                 .foregroundStyle(.white)
                 .background(Theme.brandGradient, in: Capsule())
-                .shadow(color: Color.accentColor.opacity(0.4), radius: 14, x: 0, y: 8)
+                .shadow(color: Theme.accent.opacity(0.4), radius: 14, x: 0, y: 8)
         }
         .buttonStyle(PressableCardStyle())
         .padding(.bottom, 10)
@@ -137,14 +137,14 @@ struct HomeView: View {
                 Label("Nieuwe afspraak", systemImage: "plus")
                     .font(.headline)
                     .frame(maxWidth: .infinity, minHeight: 54)
-                    .foregroundStyle(Color.accentColor)
+                    .foregroundStyle(Theme.accent)
                     .background(Color.white, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
             }
             .buttonStyle(PressableCardStyle())
             .padding(.top, 4)
         }
         .frame(maxWidth: .infinity)
-        .heroCard(Theme.brandGradient, shadow: .accentColor, padding: 24)
+        .heroCard(Theme.brandGradient, shadow: Theme.accent, padding: 24)
     }
 
     private func section(_ title: LocalizedStringKey, @ViewBuilder content: () -> some View) -> some View {
