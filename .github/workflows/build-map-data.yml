@@ -1,0 +1,111 @@
+# Bouwt de routegegevens van Nederland (Valhalla-tegels uit OpenStreetMap) en zet ze als
+# download bij de release "kaartdata". De app haalt dit bestand één keer op en rekent
+# daarna alle routes op het toestel zelf uit.
+# Start met de hand, of laat het maandelijks draaien voor verse kaartgegevens.
+name: Kaartgegevens bouwen
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 2 * *"
+
+concurrency:
+  group: build-map-data
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  VALHALLA_VERSION: "3.9.2"
+  PBF_URL: https://download.geofabrik.de/europe/netherlands-latest.osm.pbf
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Schijfruimte vrijmaken
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: Valhalla ophalen
+        run: |
+          if docker pull "ghcr.io/valhalla/valhalla:$VALHALLA_VERSION"; then
+            echo "IMAGE=ghcr.io/valhalla/valhalla:$VALHALLA_VERSION" >> "$GITHUB_ENV"
+          else
+            docker pull ghcr.io/valhalla/valhalla:latest
+            echo "IMAGE=ghcr.io/valhalla/valhalla:latest" >> "$GITHUB_ENV"
+          fi
+
+      - name: OpenStreetMap-gegevens van Nederland ophalen
+        run: |
+          mkdir -p data && chmod 777 data
+          curl -fL --retry 3 -o data/nl.osm.pbf "$PBF_URL"
+          ls -lh data
+
+      - name: Routegegevens bouwen
+        run: |
+          docker run --rm -u 0 -v "$PWD/data:/data" -w /data "$IMAGE" bash -c '
+            set -e
+            valhalla_build_config \
+              --mjolnir-tile-dir /data/tiles \
+              --mjolnir-tile-extract /data/nederland.tar \
+              --mjolnir-admin /data/admins.sqlite \
+              --mjolnir-timezone /data/tz.sqlite \
+              --mjolnir-concurrency "$(nproc)" > valhalla.json
+            (valhalla_build_timezones > tz.sqlite) || echo "Tijdzones overgeslagen"
+            valhalla_build_admins -c valhalla.json nl.osm.pbf || echo "Landregels overgeslagen"
+            valhalla_build_tiles -c valhalla.json nl.osm.pbf
+            valhalla_build_extract -c valhalla.json -v --overwrite
+            valhalla_service --version || true
+          '
+          ls -lh data
+
+      - name: Proefroutes berekenen
+        run: |
+          cat > data/test.sh <<'SH'
+          set -e
+          route() {
+            echo "== $1"
+            valhalla_service valhalla.json route "$2" 2>/dev/null | python3 -c 'import json,sys
+          d=json.load(sys.stdin); s=d["trip"]["summary"]; print("  %.1f km, %d min" % (s["length"], round(s["time"]/60)))'
+          }
+          A='{"lat":52.3791,"lon":4.9003},{"lat":52.0907,"lon":5.1214}'
+          route "fiets Amsterdam-Utrecht" "{\"locations\":[$A],\"costing\":\"bicycle\",\"units\":\"kilometers\"}"
+          route "bromfiets Amsterdam-Utrecht" "{\"locations\":[$A],\"costing\":\"motor_scooter\",\"units\":\"kilometers\"}"
+          route "brommobiel Amsterdam-Utrecht" "{\"locations\":[$A],\"costing\":\"auto\",\"costing_options\":{\"auto\":{\"top_speed\":45,\"exclude_highways\":true}},\"units\":\"kilometers\"}"
+          route "auto Amsterdam-Utrecht (ter vergelijking)" "{\"locations\":[$A],\"costing\":\"auto\",\"units\":\"kilometers\"}"
+          SH
+          docker run --rm -u 0 -v "$PWD/data:/data" -w /data "$IMAGE" bash test.sh | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Gratis kaartstijlen controleren
+        continue-on-error: true
+        run: |
+          for style in liberty bright positron dark fiord; do
+            echo "$style: $(curl -s -o /dev/null -w '%{http_code}' "https://tiles.openfreemap.org/styles/$style")"
+          done
+
+      - name: Als download publiceren
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd data
+          bytes=$(stat -c %s nederland.tar)
+          sha=$(sha256sum nederland.tar | cut -d' ' -f1)
+          version=$(date -u +%Y-%m-%d)
+          printf '{"version":"%s","bytes":%s,"sha256":"%s","valhalla":"%s"}\n' "$version" "$bytes" "$sha" "$VALHALLA_VERSION" > nederland.json
+          cat nederland.json
+          echo "Kaartgegevens: $((bytes / 1048576)) MB" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$bytes" -ge 2147483648 ]; then
+            echo "::error::Het bestand is groter dan 2 GB en past niet als release-bestand."
+            exit 1
+          fi
+          gh release view kaartdata >/dev/null 2>&1 || gh release create kaartdata \
+            --title "Kaartgegevens Nederland" \
+            --notes "Routegegevens voor de app, gebouwd uit OpenStreetMap (© OpenStreetMap-bijdragers, ODbL). Wordt automatisch bijgewerkt." \
+            --latest=false
+          gh release upload kaartdata nederland.tar nederland.json --clobber
