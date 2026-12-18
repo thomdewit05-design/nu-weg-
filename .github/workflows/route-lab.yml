@@ -41,3 +41,12 @@ jobs:
           docker run --rm -u 0 -v "$PWD/data:/data" -w /data ghcr.io/valhalla/valhalla:3.9.2 bash -c '
             valhalla_build_config --mjolnir-tile-extract /data/nederland.tar --mjolnir-tile-dir /data/none > valhalla.json
             bash route-lab.sh' | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Waar mag de brommer niet?
+        run: |
+          pip install --quiet osmium
+          for part in utrecht noord-holland; do
+            curl -fsSL --retry 3 --speed-limit 20000 --speed-time 120 -o $part.osm.pbf https://download.geofabrik.de/europe/netherlands/$part-latest.osm.pbf
+          done
+          python3 scripts/blockers.py utrecht.osm.pbf data/trace-amersfoort-utrecht.json
+          python3 scripts/blockers.py utrecht.osm.pbf data/trace-amsterdam-utrecht.json
+          python3 scripts/blockers.py noord-holland.osm.pbf data/trace-amsterdam-utrecht.json
