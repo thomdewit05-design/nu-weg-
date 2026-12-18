@@ -301,7 +301,12 @@ extension PathSurface {
         switch self {
         case .cyclePath: UIColor(red: 0.90, green: 0.22, blue: 0.21, alpha: 1)
         case .sharedMopedPath: UIColor(red: 0.13, green: 0.47, blue: 0.95, alpha: 1)
-        case .carriageway: UIColor(red: 0.36, green: 0.40, blue: 0.52, alpha: 1)
+        // Op de donkere kaart een lichtere tint, anders valt de rijbaan weg.
+        case .carriageway: UIColor { traits in
+                traits.userInterfaceStyle == .dark
+                    ? UIColor(red: 0.66, green: 0.71, blue: 0.86, alpha: 1)
+                    : UIColor(red: 0.36, green: 0.40, blue: 0.52, alpha: 1)
+            }
         case .other: UIColor(red: 0.85, green: 0.55, blue: 0.13, alpha: 1)
         }
     }
@@ -354,7 +359,9 @@ struct RouteMapLine {
                             source: ShapeSource(identifier: "nw-route-\(surface.rawValue)-source") {
                                 parts.map { MLNPolylineFeature(coordinates: $0.points.map(Self.coordinate)) }
                             },
-                            color: surface.uiColor,
+                            color: surface.uiColor.resolvedColor(
+                                with: UITraitCollection(userInterfaceStyle: dark ? .dark : .light)
+                            ),
                             stops: Self.lineStops
                         )
                     }
