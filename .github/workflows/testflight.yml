@@ -42,6 +42,14 @@ jobs:
             exit 1
           fi
 
+      - name: Spaties rond de waarden weghalen
+        run: |
+          for name in ASC_KEY_ID ASC_ISSUER_ID DEVELOPMENT_TEAM APP_BUNDLE_ID; do
+            value=$(printf '%s' "${!name}" | tr -d ' \r\n\t')
+            echo "::add-mask::$value"
+            echo "$name=$value" >> "$GITHUB_ENV"
+          done
+
       - name: Instellingen en sleutel klaarzetten
         run: |
           {
@@ -55,7 +63,13 @@ jobs:
             true
           } > Config/Secrets.xcconfig
           mkdir -p "$RUNNER_TEMP/keys"
-          printf '%s\n' "$ASC_PRIVATE_KEY" > "$RUNNER_TEMP/keys/AuthKey_$ASC_KEY_ID.p8"
+          # Zet de sleutel altijd in de juiste vorm, ook als regeleinden bij het plakken zijn verdwenen.
+          body=$(printf '%s' "$ASC_PRIVATE_KEY" | sed -e 's/-----[A-Z ]*-----//g' | tr -d ' \r\n\t')
+          {
+            echo "-----BEGIN PRIVATE KEY-----"
+            printf '%s\n' "$body" | fold -w 64
+            echo "-----END PRIVATE KEY-----"
+          } > "$RUNNER_TEMP/keys/AuthKey_$ASC_KEY_ID.p8"
           chmod 600 "$RUNNER_TEMP/keys/AuthKey_$ASC_KEY_ID.p8"
           cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
           <?xml version="1.0" encoding="UTF-8"?>
@@ -70,6 +84,9 @@ jobs:
           </dict>
           </plist>
           PLIST
+
+      - name: API-sleutel controleren bij Apple
+        run: ruby .github/scripts/check_asc_key.rb "$RUNNER_TEMP/keys/AuthKey_$ASC_KEY_ID.p8"
 
       - name: XcodeGen
         run: |
