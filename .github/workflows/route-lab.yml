@@ -1,0 +1,26 @@
+# Rekent proefroutes uit tegen de gepubliceerde kaartgegevens (scripts/route-lab.sh).
+# Bedoeld om routeprofielen te controleren zonder de app te bouwen.
+name: Proefroutes
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  routes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kaartgegevens ophalen
+        run: |
+          mkdir -p data && chmod 777 data
+          curl -fsSL --retry 3 -o data/nederland.tar "https://github.com/${{ github.repository }}/releases/download/kaartdata/nederland.tar"
+          cp scripts/route-lab.sh data/
+      - name: Proefroutes
+        run: |
+          docker run --rm -u 0 -v "$PWD/data:/data" -w /data ghcr.io/valhalla/valhalla:3.9.2 bash -c '
+            valhalla_build_config --mjolnir-tile-extract /data/nederland.tar --mjolnir-tile-dir /data/none > valhalla.json
+            bash route-lab.sh' | tee -a "$GITHUB_STEP_SUMMARY"
