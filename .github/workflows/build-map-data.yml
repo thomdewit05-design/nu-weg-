@@ -20,8 +20,8 @@ env:
   VALHALLA_VERSION: "3.9.2"
   # Bronnen voor het OpenStreetMap-bestand van Nederland, in volgorde van voorkeur.
   PBF_URLS: >-
-    https://download.openstreetmap.fr/extracts/europe/netherlands-latest.osm.pbf
     https://download.geofabrik.de/europe/netherlands-latest.osm.pbf
+    https://download.openstreetmap.fr/extracts/europe/netherlands-latest.osm.pbf
     https://ftp.snt.utwente.nl/pub/misc/openstreetmap/netherlands-latest.osm.pbf
 
 jobs:
@@ -51,8 +51,8 @@ jobs:
           for url in $PBF_URLS; do
             echo "Proberen: $url"
             # Breekt af als de verbinding niet lukt of de download een minuut lang bijna stilstaat.
-            if curl -fL -sS --retry 2 --retry-delay 10 --connect-timeout 20 \
-                 --speed-limit 100000 --speed-time 60 --max-time 2400 \
+            if curl -fL -sS -C - --retry 5 --retry-all-errors --retry-delay 10 --connect-timeout 20 \
+                 --speed-limit 50000 --speed-time 90 --max-time 3000 \
                  -o data/nl.osm.pbf "$url"; then
               echo "Gelukt: $url"
               break
