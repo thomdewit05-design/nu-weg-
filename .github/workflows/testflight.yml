@@ -20,8 +20,8 @@ jobs:
     env:
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
-      ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
-      DEVELOPMENT_TEAM: ${{ secrets.DEVELOPMENT_TEAM }}
+      ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY || secrets.ASC_KEY_P8 }}
+      DEVELOPMENT_TEAM: ${{ secrets.DEVELOPMENT_TEAM || secrets.APPLE_TEAM_ID }}
       APP_BUNDLE_ID: ${{ secrets.APP_BUNDLE_ID }}
       ROUTE_PROXY_HOST: ${{ secrets.ROUTE_PROXY_HOST }}
       PRIVACY_HOST: ${{ secrets.PRIVACY_HOST }}

@@ -34,8 +34,8 @@ Repository → Settings → Secrets and variables → Actions → **New reposito
 | --- | --- | --- |
 | `ASC_KEY_ID` | Key ID van de API-sleutel | ja |
 | `ASC_ISSUER_ID` | Issuer ID | ja |
-| `ASC_PRIVATE_KEY` | De volledige inhoud van het `.p8`-bestand, inclusief de regels `-----BEGIN PRIVATE KEY-----` en `-----END PRIVATE KEY-----` | ja |
-| `DEVELOPMENT_TEAM` | Team ID (10 tekens, staat bij Membership in het Developer-portaal) | ja |
+| `ASC_PRIVATE_KEY` (of `ASC_KEY_P8`) | De volledige inhoud van het `.p8`-bestand, inclusief de regels `-----BEGIN PRIVATE KEY-----` en `-----END PRIVATE KEY-----` | ja |
+| `DEVELOPMENT_TEAM` (of `APPLE_TEAM_ID`) | Team ID (10 tekens, staat bij Membership in het Developer-portaal) | ja |
 | `APP_BUNDLE_ID` | Je bundle-ID, bijvoorbeeld `nl.jouwnaam.nuweg` | ja |
 | `ROUTE_PROXY_HOST` | Adres van je worker zonder `https://` | nee |
 | `PRIVACY_HOST` | Waar `privacy.html` staat, zonder `https://` | nee |
