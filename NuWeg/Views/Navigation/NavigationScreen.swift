@@ -120,7 +120,7 @@ struct NavigationScreen: View {
         }
         .foregroundStyle(.white)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(TripPhase.enRoute.gradient.ignoresSafeArea())
+        .background(Theme.brandGradient.ignoresSafeArea())
     }
 
     // MARK: Acties

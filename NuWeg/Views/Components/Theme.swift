@@ -7,11 +7,13 @@ enum Theme {
     static let padding: CGFloat = 20
     static let spacing: CGFloat = 24
 
-    /// Het geel van de pijl in het app-icoon; voor accenten op een donkere of blauwe ondergrond.
+    /// Het geel van de stip in het app-icoon; voor accenten op een donkere of blauwe ondergrond.
     static let signal = Color(red: 1.0, green: 0.82, blue: 0.16)
     static let warning = Color(red: 0.95, green: 0.55, blue: 0.10)
+    static let success = Color(red: 0.10, green: 0.62, blue: 0.42)
 
-    static let brandColors = [Color(red: 0.20, green: 0.47, blue: 1.0), Color(red: 0.11, green: 0.24, blue: 0.78)]
+    /// Het groen van het app-icoon.
+    static let brandColors = [Color(red: 0.12, green: 0.76, blue: 0.58), Color(red: 0.03, green: 0.44, blue: 0.50)]
 
     static var brandGradient: LinearGradient {
         LinearGradient(colors: brandColors, startPoint: .topLeading, endPoint: .bottomTrailing)
@@ -39,7 +41,7 @@ enum TripPhase {
         case .waiting: Theme.brandColors
         case .getReady: [Color(red: 1.0, green: 0.64, blue: 0.12), Color(red: 0.93, green: 0.40, blue: 0.10)]
         case .go: [Color(red: 1.0, green: 0.37, blue: 0.36), Color(red: 0.80, green: 0.13, blue: 0.24)]
-        case .enRoute: [Color(red: 0.12, green: 0.74, blue: 0.52), Color(red: 0.04, green: 0.52, blue: 0.54)]
+        case .enRoute: [Color(red: 0.24, green: 0.52, blue: 1.0), Color(red: 0.13, green: 0.28, blue: 0.82)]
         }
     }
 
@@ -66,7 +68,7 @@ enum TripPhase {
 }
 
 extension View {
-    /// De achtergrond van elk scherm: rustig grijs met een zachte blauwe gloed bovenaan.
+    /// De achtergrond van elk scherm: rustig grijs met een zachte groene gloed bovenaan.
     func screenBackground() -> some View {
         background {
             ZStack(alignment: .top) {

@@ -104,7 +104,7 @@ struct CountdownView: View {
             Divider().padding(.leading, 50)
             timeRow("Deur uit", symbol: "door.left.hand.open", color: TripPhase.go.tint, date: estimate.leave)
             Divider().padding(.leading, 50)
-            timeRow("Er zijn", symbol: "flag.checkered", color: TripPhase.enRoute.tint, date: estimate.arrival)
+            timeRow("Er zijn", symbol: "flag.checkered", color: Theme.success, date: estimate.arrival)
         }
         .card(padding: 6)
     }
@@ -141,7 +141,7 @@ struct CountdownView: View {
                 } label: {
                     Label("Aangekomen", systemImage: "flag.checkered")
                 }
-                .buttonStyle(PrimaryButtonStyle(color: TripPhase.enRoute.tint))
+                .buttonStyle(PrimaryButtonStyle(color: Theme.success))
             }
 
             Button {

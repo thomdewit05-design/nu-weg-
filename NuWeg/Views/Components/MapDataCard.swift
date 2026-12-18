@@ -70,7 +70,7 @@ struct MapDataCard: View {
 
             case .ready:
                 HStack(spacing: 12) {
-                    IconTile(symbol: "checkmark", color: TripPhase.enRoute.tint, size: plain ? 32 : 40)
+                    IconTile(symbol: "checkmark", color: Theme.success, size: plain ? 32 : 40)
                     Text("Kaartgegevens staan op je toestel").font(plain ? .body : .headline)
                 }
                 if let version = store.installed?.version {

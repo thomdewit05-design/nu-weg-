@@ -33,15 +33,15 @@ struct PremiumView: View {
                         benefit("calendar.badge.clock", Color(red: 0.92, green: 0.30, blue: 0.32), "Agenda-koppeling", "Afspraken met een adres krijgen vanzelf een vertrektijd.")
                         benefit("star.fill", Theme.signal, "Onbeperkt bewaren", "Zoveel vaste bestemmingen en herhalende afspraken als je wilt.")
                         benefit("speedometer", Color(red: 0.55, green: 0.36, blue: 0.94), "Lerend tempo", "De app leert van je eigen ritten hoe snel jij echt bent.")
-                        benefit("location.north.line.fill", .accentColor, "Onbeperkt navigeren", "Geen daglimiet van 3 genavigeerde ritten.")
-                        benefit("nosign", TripPhase.enRoute.tint, "Geen advertenties", "Een rustig scherm, overal in de app.")
+                        benefit("location.north.line.fill", Color(red: 0.20, green: 0.47, blue: 1.0), "Onbeperkt navigeren", "Geen daglimiet van 3 genavigeerde ritten.")
+                        benefit("nosign", Theme.success, "Geen advertenties", "Een rustig scherm, overal in de app.")
                     }
                     .card()
 
                     if premium.isPremium {
                         Label("Premium is actief. Bedankt!", systemImage: "checkmark.seal.fill")
                             .font(.headline)
-                            .foregroundStyle(TripPhase.enRoute.tint)
+                            .foregroundStyle(Theme.success)
                             .card()
                     } else if premium.products.isEmpty, DemoMode.isActive {
                         VStack(spacing: 12) {

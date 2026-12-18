@@ -83,7 +83,7 @@ struct WelcomeView: View {
             )
             if let home {
                 HStack(spacing: 12) {
-                    IconTile(symbol: "checkmark", color: TripPhase.enRoute.tint, size: 40)
+                    IconTile(symbol: "checkmark", color: Theme.success, size: 40)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(verbatim: home.name).font(.headline)
                         Text(verbatim: home.address).font(.subheadline).foregroundStyle(.secondary)

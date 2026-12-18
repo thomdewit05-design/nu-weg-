@@ -133,7 +133,7 @@ struct SettingsView: View {
                 Button {
                     if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                 } label: {
-                    SettingsLabel("Taal wijzigen in iOS-instellingen", symbol: "globe", color: TripPhase.enRoute.tint)
+                    SettingsLabel("Taal wijzigen in iOS-instellingen", symbol: "globe", color: Theme.success)
                 }
                 .foregroundStyle(.primary)
             }
@@ -189,7 +189,7 @@ struct SettingsView: View {
                     IconTile(symbol: "crown.fill", color: Theme.signal, size: 36)
                     Text("Premium is actief").font(.headline)
                     Spacer()
-                    Image(systemName: "checkmark.seal.fill").foregroundStyle(TripPhase.enRoute.tint)
+                    Image(systemName: "checkmark.seal.fill").foregroundStyle(Theme.success)
                 }
             } else {
                 Button {
