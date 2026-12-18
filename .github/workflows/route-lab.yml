@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       taak:
-        description: "routes of tags"
+        description: "routes, tags of varianten"
         default: routes
 
 permissions:
@@ -26,7 +26,7 @@ jobs:
           python3 scripts/tag-stats.py utrecht.osm.pbf
 
   routes:
-    if: inputs.taak != 'tags'
+    if: inputs.taak == 'routes'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -50,3 +50,23 @@ jobs:
           python3 scripts/blockers.py utrecht.osm.pbf data/trace-amersfoort-utrecht.json
           python3 scripts/blockers.py utrecht.osm.pbf data/trace-amsterdam-utrecht.json
           python3 scripts/blockers.py noord-holland.osm.pbf data/trace-amsterdam-utrecht.json
+
+  varianten:
+    if: inputs.taak == 'varianten'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [stock, untagged, g11, roads, "untagged+g11", "untagged+g11+roads"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tegels bouwen met variant ${{ matrix.variant }} en proefroutes berekenen
+        run: |
+          mkdir -p data && chmod 777 data
+          curl -fsSL --retry 3 --speed-limit 20000 --speed-time 120 -o data/area.osm.pbf https://download.geofabrik.de/europe/netherlands/utrecht-latest.osm.pbf
+          curl -fsSL --retry 3 -o graph.lua https://raw.githubusercontent.com/valhalla/valhalla/3.9.2/lua/graph.lua
+          python3 scripts/patch-lua.py graph.lua data/graph.lua "${{ matrix.variant }}"
+          cp scripts/variant-routes.sh data/
+          echo "VARIANT ${{ matrix.variant }}"
+          docker run --rm -u 0 -v "$PWD/data:/data" -w /data ghcr.io/valhalla/valhalla:3.9.2 bash variant-routes.sh | sed "s/^/[${{ matrix.variant }}] /"
