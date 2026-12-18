@@ -7,8 +7,8 @@ import XCTest
 /// Draait alleen als de omgevingsvariabele NUWEG_TILES naar `nederland.tar` wijst (zie de
 /// workflow Build); anders worden de tests overgeslagen.
 final class LocalRouterIntegrationTests: XCTestCase {
-    private static let amsterdam = GeoPoint(latitude: 52.3791, longitude: 4.9003)
-    private static let utrecht = GeoPoint(latitude: 52.0907, longitude: 5.1214)
+    private static let haarlem = GeoPoint(latitude: 52.3874, longitude: 4.6382)
+    private static let leiden = GeoPoint(latitude: 52.1663, longitude: 4.4817)
 
     private func makeRouter() throws -> LocalRouter {
         guard let path = ProcessInfo.processInfo.environment["NUWEG_TILES"], !path.isEmpty,
@@ -21,20 +21,20 @@ final class LocalRouterIntegrationTests: XCTestCase {
     private func route(_ mode: TransportMode, with router: LocalRouter) async throws -> (ValhallaAPI.RouteSummary, Data) {
         let profile = try XCTUnwrap(VehicleRules.routingProfile(for: mode, speedKmh: mode.defaultSpeedKmh))
         let body = ValhallaAPI.routeRequestBody(
-            from: Self.amsterdam, to: Self.utrecht, profile: profile, language: "nl-NL"
+            from: Self.haarlem, to: Self.leiden, profile: profile, language: "nl-NL"
         )
         let json = String(decoding: try JSONEncoder().encode(body), as: UTF8.self)
         let data = try await router.route(json)
         return (try ValhallaAPI.parseRouteSummary(data), data)
     }
 
-    func testEveryVehicleGetsARouteFromAmsterdamToUtrecht() async throws {
+    func testEveryVehicleGetsARouteFromHaarlemToLeiden() async throws {
         let router = try makeRouter()
         for mode in TransportMode.allCases where mode.usesRouteService {
             let (summary, data) = try await route(mode, with: router)
             print("ROUTE \(mode.rawValue): \(Int(summary.distanceMeters / 100) / 10) km, \(Int(summary.durationSeconds / 60)) min")
-            XCTAssertGreaterThan(summary.distanceMeters, 30000, "\(mode)")
-            XCTAssertLessThan(summary.distanceMeters, 90000, "\(mode)")
+            XCTAssertGreaterThan(summary.distanceMeters, 25000, "\(mode)")
+            XCTAssertLessThan(summary.distanceMeters, 50000, "\(mode)")
             XCTAssertGreaterThan(summary.durationSeconds, 20 * 60, "\(mode)")
             XCTAssertFalse(summary.geometry.isEmpty, "\(mode)")
 
@@ -71,7 +71,7 @@ final class LocalRouterIntegrationTests: XCTestCase {
         let profile = try XCTUnwrap(VehicleRules.routingProfile(for: .bicycle, speedKmh: nil))
         // Midden op de Noordzee: geen weg in de buurt.
         let body = ValhallaAPI.routeRequestBody(
-            from: Self.amsterdam, to: GeoPoint(latitude: 54.5, longitude: 3.0), profile: profile, language: "nl-NL"
+            from: Self.haarlem, to: GeoPoint(latitude: 54.5, longitude: 3.0), profile: profile, language: "nl-NL"
         )
         do {
             _ = try await router.route(String(decoding: try JSONEncoder().encode(body), as: UTF8.self))
