@@ -19,6 +19,12 @@ final class LocalRouter: @unchecked Sendable {
     /// De rekenmotor mag maar door één draad tegelijk gebruikt worden.
     private let queue = DispatchQueue(label: "nuweg.localrouter", qos: .userInitiated)
     private var engine: Valhalla?
+    /// Alleen voor tests: kaartgegevens op een andere plek dan de download van de app.
+    private let tarOverride: URL?
+
+    init(tarOverride: URL? = nil) {
+        self.tarOverride = tarOverride
+    }
 
     func route(_ requestJSON: String) async throws -> Data {
         try await run { try $0.route(rawRequest: requestJSON) }
@@ -57,7 +63,7 @@ final class LocalRouter: @unchecked Sendable {
 
     private func openEngine() throws -> Valhalla {
         if let engine { return engine }
-        guard let tar = MapDataFiles.installedTar else { throw LocalRouterError.noData }
+        guard let tar = tarOverride ?? MapDataFiles.installedTar else { throw LocalRouterError.noData }
         do {
             let created = try Valhalla(try ValhallaConfig(tileExtractTar: tar))
             engine = created

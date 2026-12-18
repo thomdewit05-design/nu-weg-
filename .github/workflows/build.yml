@@ -17,7 +17,7 @@ permissions:
 jobs:
   build:
     runs-on: macos-26
-    timeout-minutes: 45
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
 
@@ -45,10 +45,32 @@ jobs:
             | tee build.log | grep -E "error:|warning: unre|BUILD|\*\* " || true
           grep -q "BUILD SUCCEEDED" build.log
 
+      - name: Routes op het toestel testen (simulator)
+        run: |
+          set -o pipefail
+          url="https://github.com/${{ github.repository }}/releases/download/kaartdata/nederland.tar"
+          if ! curl -fsSL --retry 3 -o "$RUNNER_TEMP/nederland.tar" "$url"; then
+            echo "::warning::Nog geen kaartgegevens bij de release kaartdata; routetest overgeslagen."
+            exit 0
+          fi
+          device=$(xcrun simctl list devices available | grep -E "^ +iPhone" | head -1 | grep -oE "[0-9A-F]{8}-[0-9A-F-]{27}")
+          echo "Simulator: $device"
+          TEST_RUNNER_NUWEG_TILES="$RUNNER_TEMP/nederland.tar" xcodebuild test \
+            -project NuWeg.xcodeproj \
+            -scheme NuWeg \
+            -destination "id=$device" \
+            -only-testing:NuWegTests/LocalRouterIntegrationTests \
+            -skipPackagePluginValidation -skipMacroValidation \
+            CODE_SIGNING_ALLOWED=NO \
+            | tee test.log | grep -E "error:|ROUTE |Test Case|Executed|\*\* " || true
+          grep -q "TEST SUCCEEDED" test.log
+
       - name: Buildlog bewaren
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: build-log
-          path: build.log
+          path: |
+            build.log
+            test.log
           if-no-files-found: ignore
