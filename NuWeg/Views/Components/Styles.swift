@@ -1,31 +1,29 @@
 import SwiftUI
 
-extension View {
-    /// Kaart met afgeronde hoeken, zoals op Home en het vergelijkingsscherm.
-    func card(highlighted: Bool = false) -> some View {
-        padding(16)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .fill(Color(.secondarySystemGroupedBackground))
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .strokeBorder(highlighted ? Color.accentColor : .clear, lineWidth: 2)
-            )
-    }
-}
-
 /// Grote knop met volle breedte.
 struct PrimaryButtonStyle: ButtonStyle {
     var color: Color = .accentColor
 
     func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(.headline)
-            .frame(maxWidth: .infinity, minHeight: 54)
-            .foregroundStyle(.white)
-            .background(color.opacity(configuration.isPressed ? 0.75 : 1), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        PrimaryButtonBody(configuration: configuration, color: color)
+    }
+
+    private struct PrimaryButtonBody: View {
+        @Environment(\.isEnabled) private var isEnabled
+        let configuration: ButtonStyleConfiguration
+        let color: Color
+
+        var body: some View {
+            configuration.label
+                .font(.headline)
+                .frame(maxWidth: .infinity, minHeight: 56)
+                .foregroundStyle(.white)
+                .background(color.gradient, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .shadow(color: color.opacity(isEnabled ? 0.32 : 0), radius: 12, x: 0, y: 6)
+                .opacity(isEnabled ? 1 : 0.45)
+                .scaleEffect(configuration.isPressed ? 0.97 : 1)
+                .animation(.spring(duration: 0.25), value: configuration.isPressed)
+        }
     }
 }
 
@@ -33,26 +31,57 @@ struct SecondaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.headline)
-            .frame(maxWidth: .infinity, minHeight: 54)
+            .frame(maxWidth: .infinity, minHeight: 56)
             .foregroundStyle(Color.accentColor)
             .background(
-                Color.accentColor.opacity(configuration.isPressed ? 0.25 : 0.14),
-                in: RoundedRectangle(cornerRadius: 16, style: .continuous)
+                Color.accentColor.opacity(configuration.isPressed ? 0.24 : 0.13),
+                in: RoundedRectangle(cornerRadius: 18, style: .continuous)
             )
+            .scaleEffect(configuration.isPressed ? 0.97 : 1)
+            .animation(.spring(duration: 0.25), value: configuration.isPressed)
     }
 }
 
-/// Het pictogram van een vervoermiddel in een gekleurd rondje.
+/// Kaart die licht indrukt als je erop tikt.
+struct PressableCardStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.98 : 1)
+            .opacity(configuration.isPressed ? 0.92 : 1)
+            .animation(.spring(duration: 0.25), value: configuration.isPressed)
+    }
+}
+
+/// Het pictogram van een vervoermiddel in een gekleurd vlak met ronde hoeken.
 struct ModeIcon: View {
     let mode: TransportMode
-    var size: CGFloat = 40
+    var size: CGFloat = 44
+    /// Op een gekleurde ondergrond: wit, doorschijnend vlak in plaats van de eigen kleur.
+    var onDark = false
+
+    private var isElectricBike: Bool { mode == .eBike || mode == .speedPedelec }
 
     var body: some View {
-        Image(systemName: mode.symbolName)
-            .font(.system(size: size * 0.45, weight: .semibold))
+        Image(systemName: isElectricBike ? "bicycle" : mode.symbolName)
+            .font(.system(size: size * 0.44, weight: .semibold))
             .foregroundStyle(.white)
             .frame(width: size, height: size)
-            .background(mode.color, in: Circle())
+            .background {
+                let shape = RoundedRectangle(cornerRadius: size * 0.3, style: .continuous)
+                if onDark {
+                    shape.fill(Color.white.opacity(0.22))
+                } else {
+                    shape.fill(mode.color.gradient)
+                }
+            }
+            .overlay(alignment: .topTrailing) {
+                if isElectricBike {
+                    Image(systemName: mode == .speedPedelec ? "bolt.horizontal.fill" : "bolt.fill")
+                        .font(.system(size: size * 0.2, weight: .black))
+                        .foregroundStyle(Theme.signal)
+                        .padding(size * 0.1)
+                }
+            }
             .accessibilityHidden(true)
     }
 }
@@ -83,10 +112,10 @@ struct BetaBadge: View {
     var body: some View {
         Text("bèta")
             .font(.caption2.weight(.bold))
-            .padding(.horizontal, 6)
-            .padding(.vertical, 2)
-            .background(Color.orange.opacity(0.2), in: Capsule())
-            .foregroundStyle(.orange)
+            .padding(.horizontal, 7)
+            .padding(.vertical, 3)
+            .background(Theme.warning.opacity(0.16), in: Capsule())
+            .foregroundStyle(Theme.warning)
     }
 }
 

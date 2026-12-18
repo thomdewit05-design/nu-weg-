@@ -851,6 +851,16 @@
         }
       }
     },
+    "Er zijn om %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Be there at %@"
+          }
+        }
+      }
+    },
     "Er zijn om %@ · %@": {
       "localizations": {
         "en": {
@@ -1893,6 +1903,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spots you reported with “I'm not allowed here” are avoided in future routes. Road signs and rules always come first."
+          }
+        }
+      }
+    },
+    "Populair": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Popular"
           }
         }
       }

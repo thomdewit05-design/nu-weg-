@@ -30,10 +30,12 @@ struct CountdownView: View {
                         )
                     }
                 }
-                .padding(20)
+                .padding(.horizontal, Theme.padding)
+                .padding(.top, 8)
+                .padding(.bottom, 24)
             }
         }
-        .background(Color(.systemGroupedBackground))
+        .screenBackground()
         .navigationTitle(trip.title)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -55,26 +57,37 @@ struct CountdownView: View {
     }
 
     private func clock(_ estimate: Estimate, now: Date) -> some View {
-        VStack(spacing: 8) {
-            ModeIcon(mode: estimate.mode, size: 56)
-            Text(phaseTitle(estimate, now: now))
-                .font(.title3.weight(.semibold))
-                .foregroundStyle(.secondary)
-            CountdownLabel(estimate: estimate, departedAt: trip.departedAt, now: now)
-                .font(.system(size: 76, weight: .bold, design: .rounded))
-                .monospacedDigit()
-                .minimumScaleFactor(0.4)
-                .lineLimit(1)
-                .foregroundStyle(trip.departedAt == nil && now >= estimate.leave ? Color.red : Color.primary)
-                .contentTransition(.numericText())
+        let phase = TripPhase(estimate: estimate, departedAt: trip.departedAt, now: now)
+        return VStack(spacing: 18) {
+            ZStack {
+                ProgressRing(progress: phase.progress(estimate: estimate, departedAt: trip.departedAt, now: now))
+                VStack(spacing: 4) {
+                    ModeIcon(mode: estimate.mode, size: 40, onDark: true)
+                    Text(phaseTitle(estimate, now: now))
+                        .font(.subheadline.weight(.semibold))
+                        .opacity(0.9)
+                    CountdownLabel(estimate: estimate, departedAt: trip.departedAt, now: now)
+                        .font(.system(size: 58, weight: .heavy, design: .rounded))
+                        .monospacedDigit()
+                        .minimumScaleFactor(0.4)
+                        .lineLimit(1)
+                        .contentTransition(.numericText())
+                }
+                .padding(.horizontal, 30)
+            }
+            .frame(width: 250, height: 250)
+            .padding(.top, 6)
+
             if trip.departedAt == nil, now < estimate.getReady {
                 Text("daarna \(TimeText.minutes(max(0, Int(estimate.leave.timeIntervalSince(estimate.getReady) / 60)))) om klaar te maken")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .font(.subheadline.weight(.medium))
+                    .opacity(0.9)
             }
+            WeatherChip(estimate: estimate, onDark: true)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 10)
+        .heroCard(phase.gradient, shadow: phase.tint, padding: 22)
+        .animation(.easeInOut(duration: 0.5), value: phase)
         .accessibilityElement(children: .combine)
     }
 
@@ -86,31 +99,28 @@ struct CountdownView: View {
     }
 
     private func timesCard(_ estimate: Estimate) -> some View {
-        VStack(spacing: 12) {
-            timeRow("Klaarmaken", symbol: "figure.stand", date: estimate.getReady)
-            Divider()
-            timeRow("Deur uit", symbol: "door.left.hand.open", date: estimate.leave)
-            Divider()
-            timeRow("Er zijn", symbol: "flag.checkered", date: estimate.arrival)
-            if let rule = estimate.weatherRule {
-                Divider()
-                Label(rule, systemImage: estimate.weatherSymbol)
-                    .font(.subheadline)
-                    .foregroundStyle(.orange)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            }
+        VStack(spacing: 0) {
+            timeRow("Klaarmaken", symbol: "figure.stand", color: TripPhase.getReady.tint, date: estimate.getReady)
+            Divider().padding(.leading, 50)
+            timeRow("Deur uit", symbol: "door.left.hand.open", color: TripPhase.go.tint, date: estimate.leave)
+            Divider().padding(.leading, 50)
+            timeRow("Er zijn", symbol: "flag.checkered", color: TripPhase.enRoute.tint, date: estimate.arrival)
         }
-        .card()
+        .card(padding: 6)
     }
 
-    private func timeRow(_ title: LocalizedStringKey, symbol: String, date: Date) -> some View {
-        HStack {
-            Label(title, systemImage: symbol)
+    private func timeRow(_ title: LocalizedStringKey, symbol: String, color: Color, date: Date) -> some View {
+        HStack(spacing: 12) {
+            IconTile(symbol: symbol, color: color, size: 34)
+            Text(title).font(.body.weight(.medium))
             Spacer()
             Text(verbatim: TimeText.clock(date))
-                .font(.title3.weight(.semibold))
+                .font(.system(size: 24, weight: .bold, design: .rounded))
                 .monospacedDigit()
         }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 10)
+        .accessibilityElement(children: .combine)
     }
 
     @ViewBuilder private func actions(_ estimate: Estimate, now: Date) -> some View {
@@ -131,7 +141,7 @@ struct CountdownView: View {
                 } label: {
                     Label("Aangekomen", systemImage: "flag.checkered")
                 }
-                .buttonStyle(PrimaryButtonStyle(color: .green))
+                .buttonStyle(PrimaryButtonStyle(color: TripPhase.enRoute.tint))
             }
 
             Button {
@@ -145,11 +155,12 @@ struct CountdownView: View {
                 Text("Voor auto en lopen opent de app Apple Kaarten of Google Maps.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
             } else if estimate.mode.isBeta {
                 Label {
                     Text("Snorfietsnavigatie is bèta. Let altijd op de borden.")
                 } icon: {
-                    Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+                    Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(Theme.warning)
                 }
                 .font(.footnote)
             }

@@ -7,7 +7,13 @@ struct NuWegApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @Environment(\.scenePhase) private var scenePhase
 
-    private let container = ModelStore.makeContainer()
+    private let container = ModelStore.makeContainer(inMemory: DemoMode.isActive)
+
+    init() {
+        #if DEBUG
+        DemoMode.prepare(container)
+        #endif
+    }
 
     var body: some Scene {
         WindowGroup {
@@ -40,7 +46,21 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
         UNUserNotificationCenter.current().delegate = self
+        Self.styleNavigationBars()
         return true
+    }
+
+    /// Titels in de navigatiebalk in hetzelfde ronde lettertype als de rest van de app.
+    private static func styleNavigationBars() {
+        func rounded(_ style: UIFont.TextStyle, weight: UIFont.Weight) -> UIFont {
+            let base = UIFont.preferredFont(forTextStyle: style)
+            let bold = UIFont.systemFont(ofSize: base.pointSize, weight: weight)
+            guard let descriptor = bold.fontDescriptor.withDesign(.rounded) else { return bold }
+            return UIFont(descriptor: descriptor, size: base.pointSize)
+        }
+        let bar = UINavigationBar.appearance()
+        bar.largeTitleTextAttributes = [.font: rounded(.largeTitle, weight: .heavy)]
+        bar.titleTextAttributes = [.font: rounded(.headline, weight: .bold)]
     }
 
     /// Tik op een melding: open het aftelscherm; de app start daar de aftelklok.
@@ -70,7 +90,7 @@ enum AppLifecycle {
     private static var isRunning = false
 
     static func becameActive(container: ModelContainer) async {
-        guard !isRunning else { return }
+        guard !isRunning, !DemoMode.isActive else { return }
         isRunning = true
         defer { isRunning = false }
         let context = container.mainContext
@@ -102,7 +122,7 @@ enum AppLifecycle {
 
     static func backgroundRefresh(container: ModelContainer) async {
         let context = container.mainContext
-        guard Preferences.isOnboarded else { return }
+        guard Preferences.isOnboarded, !DemoMode.isActive else { return }
         let isPremium = PremiumStore.shared.isPremium
         if Preferences.calendarSyncEnabled, isPremium {
             await CalendarService.shared.sync(in: context)

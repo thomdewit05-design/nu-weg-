@@ -32,8 +32,17 @@ struct PlaceSearchField: View {
                     .accessibilityLabel(Text("Wis zoekveld"))
                 }
             }
-            .padding(14)
-            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .padding(16)
+            .background(
+                RoundedRectangle(cornerRadius: Theme.smallRadius, style: .continuous)
+                    .fill(Color(.secondarySystemGroupedBackground))
+                    .shadow(color: .black.opacity(0.06), radius: 12, x: 0, y: 5)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: Theme.smallRadius, style: .continuous)
+                    .strokeBorder(focused ? Color.accentColor : Color.primary.opacity(0.05), lineWidth: focused ? 2 : 1)
+            )
+            .animation(.easeInOut(duration: 0.2), value: focused)
 
             if !search.suggestions.isEmpty {
                 VStack(spacing: 0) {
@@ -41,27 +50,35 @@ struct PlaceSearchField: View {
                         Button {
                             pick(suggestion)
                         } label: {
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(verbatim: suggestion.title)
-                                    .font(.body)
-                                    .foregroundStyle(.primary)
-                                if !suggestion.subtitle.isEmpty {
-                                    Text(verbatim: suggestion.subtitle)
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
+                            HStack(spacing: 12) {
+                                Image(systemName: "mappin.circle.fill")
+                                    .font(.title2)
+                                    .foregroundStyle(Color.accentColor.opacity(0.85))
+                                    .accessibilityHidden(true)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(verbatim: suggestion.title)
+                                        .font(.body.weight(.medium))
+                                        .foregroundStyle(.primary)
+                                    if !suggestion.subtitle.isEmpty {
+                                        Text(verbatim: suggestion.subtitle)
+                                            .font(.caption)
+                                            .foregroundStyle(.secondary)
+                                    }
                                 }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(.vertical, 10)
+                            .padding(.vertical, 11)
                             .padding(.horizontal, 14)
                             .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
-                        Divider().padding(.leading, 14)
+                        if suggestion.id != search.suggestions.last?.id {
+                            Divider().padding(.leading, 52)
+                        }
                     }
                 }
-                .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                .padding(.top, 8)
+                .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: Theme.smallRadius, style: .continuous))
+                .padding(.top, 10)
             }
         }
         .onAppear {

@@ -20,11 +20,13 @@ struct MapDataCard: View {
     }
 
     private var content: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 12) {
             switch store.state {
             case .missing, .failed:
-                Label("Kaartgegevens nodig", systemImage: "arrow.down.circle")
-                    .font(.headline)
+                HStack(spacing: 12) {
+                    IconTile(symbol: "map.fill", color: .accentColor, size: plain ? 32 : 40)
+                    Text("Kaartgegevens nodig").font(.headline)
+                }
                 Text("Voor fiets, scooter en brommobiel rekent de app de route uit op je toestel. Download daarvoor één keer de kaartgegevens van Nederland. Daarna werkt het ook zonder internet.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
@@ -48,9 +50,12 @@ struct MapDataCard: View {
                     .foregroundStyle(.secondary)
 
             case let .downloading(progress):
-                Label("Kaartgegevens downloaden…", systemImage: "arrow.down.circle")
-                    .font(.headline)
+                HStack(spacing: 12) {
+                    IconTile(symbol: "arrow.down", color: .accentColor, size: plain ? 32 : 40)
+                    Text("Kaartgegevens downloaden…").font(.headline)
+                }
                 ProgressView(value: progress)
+                    .tint(.accentColor)
                 HStack {
                     Text(verbatim: "\(Int(progress * 100))%")
                         .font(.subheadline.monospacedDigit())
@@ -64,8 +69,10 @@ struct MapDataCard: View {
                     .foregroundStyle(.secondary)
 
             case .ready:
-                Label("Kaartgegevens staan op je toestel", systemImage: "checkmark.circle.fill")
-                    .font(plain ? .body : .headline)
+                HStack(spacing: 12) {
+                    IconTile(symbol: "checkmark", color: TripPhase.enRoute.tint, size: plain ? 32 : 40)
+                    Text("Kaartgegevens staan op je toestel").font(plain ? .body : .headline)
+                }
                 if let version = store.installed?.version {
                     Text("Versie \(version)")
                         .font(.footnote)

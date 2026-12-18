@@ -37,9 +37,10 @@ struct NewTripView: View {
                         originSection
                     }
                 }
-                .padding(20)
+                .padding(Theme.padding)
+                .animation(.spring(duration: 0.35), value: hasDestination)
             }
-            .background(Color(.systemGroupedBackground))
+            .screenBackground()
             .navigationTitle("Nieuwe afspraak")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -49,11 +50,16 @@ struct NewTripView: View {
             }
             .safeAreaInset(edge: .bottom) {
                 if hasDestination {
-                    Button("Bewaar en vergelijk") { save() }
-                        .buttonStyle(PrimaryButtonStyle())
-                        .padding(.horizontal, 20)
-                        .padding(.vertical, 10)
-                        .background(.bar)
+                    Button {
+                        save()
+                    } label: {
+                        Label("Bewaar en vergelijk", systemImage: "arrow.right")
+                            .labelStyle(TrailingIconLabelStyle())
+                    }
+                    .buttonStyle(PrimaryButtonStyle())
+                    .padding(.horizontal, Theme.padding)
+                    .padding(.vertical, 10)
+                    .background(.bar)
                 }
             }
             .alert(
@@ -80,7 +86,7 @@ struct NewTripView: View {
 
     @ViewBuilder private var destinationSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Bestemming").font(.headline)
+            FieldTitle("Bestemming")
             if let favorite {
                 chosen(name: favorite.name, address: favorite.address, isFavorite: true) {
                     self.favorite = nil
@@ -92,7 +98,7 @@ struct NewTripView: View {
                 Toggle(isOn: $saveAsFavorite) {
                     Label("Bewaar als vaste bestemming", systemImage: "star")
                 }
-                .card()
+                .card(padding: 14)
                 .onChange(of: saveAsFavorite) { _, isOn in
                     if isOn, !FreeTier.canAddFavorite(currentCount: favorites.count, isPremium: premium.isPremium) {
                         saveAsFavorite = false
@@ -110,11 +116,16 @@ struct NewTripView: View {
                                 Button {
                                     favorite = place
                                 } label: {
-                                    Label(place.name, systemImage: "star.fill")
-                                        .font(.subheadline.weight(.medium))
-                                        .padding(.horizontal, 12)
-                                        .padding(.vertical, 8)
-                                        .background(Color(.secondarySystemGroupedBackground), in: Capsule())
+                                    Label {
+                                        Text(verbatim: place.name)
+                                    } icon: {
+                                        Image(systemName: "star.fill").foregroundStyle(Theme.signal)
+                                    }
+                                    .font(.subheadline.weight(.semibold))
+                                    .padding(.horizontal, 14)
+                                    .padding(.vertical, 10)
+                                    .background(Color(.secondarySystemGroupedBackground), in: Capsule())
+                                    .overlay(Capsule().strokeBorder(Color.primary.opacity(0.06)))
                                 }
                                 .buttonStyle(.plain)
                             }
@@ -127,22 +138,21 @@ struct NewTripView: View {
 
     private func chosen(name: String, address: String, isFavorite: Bool, onClear: @escaping () -> Void) -> some View {
         HStack(spacing: 12) {
-            Image(systemName: isFavorite ? "star.fill" : "mappin.circle.fill")
-                .font(.title2)
-                .foregroundStyle(isFavorite ? Color.yellow : Color.accentColor)
+            IconTile(symbol: isFavorite ? "star.fill" : "mappin", color: isFavorite ? Theme.signal : .accentColor, size: 40)
             VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: name).font(.headline)
                 Text(verbatim: address).font(.subheadline).foregroundStyle(.secondary)
             }
             Spacer()
             Button("Wijzig", action: onClear)
+                .font(.subheadline.weight(.semibold))
         }
-        .card()
+        .card(padding: 14)
     }
 
     private var timeSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Er zijn om").font(.headline)
+            FieldTitle("Er zijn om")
             Group {
                 if weekdays.isEmpty {
                     DatePicker("Aankomsttijd", selection: $arrival, in: Date()..., displayedComponents: [.date, .hourAndMinute])
@@ -154,17 +164,17 @@ struct NewTripView: View {
             .datePickerStyle(.compact)
             .labelsHidden()
             .frame(maxWidth: .infinity, alignment: .leading)
-            .card()
+            .card(padding: 14)
 
             TextField("Naam (optioneel), bijvoorbeeld Werk", text: $title)
                 .textInputAutocapitalization(.sentences)
-                .card()
+                .card(padding: 16)
         }
     }
 
     private var repeatSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Herhalen").font(.headline)
+            FieldTitle("Herhalen")
             HStack(spacing: 6) {
                 ForEach(Self.orderedWeekdays, id: \.self) { weekday in
                     let isOn = weekdays.contains(weekday)
@@ -172,12 +182,15 @@ struct NewTripView: View {
                         toggle(weekday)
                     } label: {
                         Text(verbatim: Self.shortName(weekday))
-                            .font(.subheadline.weight(.semibold))
-                            .frame(maxWidth: .infinity, minHeight: 40)
-                            .background(
-                                isOn ? Color.accentColor : Color(.secondarySystemGroupedBackground),
-                                in: RoundedRectangle(cornerRadius: 10, style: .continuous)
-                            )
+                            .font(.subheadline.weight(.bold))
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                            .background {
+                                if isOn {
+                                    Capsule().fill(Theme.brandGradient)
+                                } else {
+                                    Capsule().fill(Color(.secondarySystemGroupedBackground))
+                                }
+                            }
                             .foregroundStyle(isOn ? Color.white : Color.primary)
                     }
                     .buttonStyle(.plain)
@@ -195,7 +208,7 @@ struct NewTripView: View {
 
     private var slackSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Speling").font(.headline)
+            FieldTitle("Speling")
             Picker("Speling", selection: $slack) {
                 Text("Precies op tijd").tag(0)
                 Text("5 min te vroeg").tag(5)
@@ -214,7 +227,7 @@ struct NewTripView: View {
                     .foregroundStyle(.secondary)
             }
         }
-        .card()
+        .card(padding: 14)
     }
 
     // MARK: Acties
@@ -302,5 +315,31 @@ struct NewTripView: View {
 
     static func shortName(_ weekday: Int) -> String {
         Calendar.current.shortStandaloneWeekdaySymbols[weekday - 1]
+    }
+}
+
+/// Kopje boven een invoerveld.
+struct FieldTitle: View {
+    let title: LocalizedStringKey
+
+    init(_ title: LocalizedStringKey) { self.title = title }
+
+    var body: some View {
+        Text(title)
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(.secondary)
+            .textCase(.uppercase)
+            .kerning(0.5)
+            .accessibilityAddTraits(.isHeader)
+    }
+}
+
+/// Label met het pictogram achter de tekst, voor knoppen als "Verder".
+struct TrailingIconLabelStyle: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: 8) {
+            configuration.title
+            configuration.icon
+        }
     }
 }

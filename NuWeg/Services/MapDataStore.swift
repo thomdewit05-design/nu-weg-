@@ -40,7 +40,7 @@ final class MapDataStore: NSObject {
         case failed
     }
 
-    private(set) var state: State = MapDataFiles.isInstalled ? .ready : .missing
+    private(set) var state: State = MapDataFiles.isInstalled || (DemoMode.isActive && DemoMode.screen != "settings") ? .ready : .missing
     /// Wat er nu te downloaden is; `nil` zolang dat nog niet is opgehaald.
     private(set) var available: MapDataManifest?
     private(set) var installed: MapDataManifest?

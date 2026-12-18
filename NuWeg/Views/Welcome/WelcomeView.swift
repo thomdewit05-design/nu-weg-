@@ -10,17 +10,25 @@ struct WelcomeView: View {
         case home, modes, scooter, notifications
     }
 
-    @State private var step: Step = .home
+    @State private var step: Step = Step(rawValue: DemoMode.welcomeStep) ?? .home
     @State private var home: PlaceSearchService.ResolvedPlace?
     @State private var selection = VehicleSelection()
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                ProgressView(value: Double(step.rawValue + 1), total: Double(Step.allCases.count))
-                    .padding(.horizontal, 20)
-                    .padding(.top, 8)
-                    .accessibilityLabel(Text("Stap \(String(step.rawValue + 1)) van \(String(Step.allCases.count))"))
+                HStack(spacing: 6) {
+                    ForEach(Step.allCases, id: \.rawValue) { item in
+                        Capsule()
+                            .fill(item.rawValue <= step.rawValue ? Color.accentColor : Color(.systemFill))
+                            .frame(height: 5)
+                    }
+                }
+                .padding(.horizontal, Theme.padding)
+                .padding(.top, 10)
+                .animation(.easeInOut(duration: 0.3), value: step)
+                .accessibilityElement()
+                .accessibilityLabel(Text("Stap \(String(step.rawValue + 1)) van \(String(Step.allCases.count))"))
 
                 ScrollView {
                     VStack(alignment: .leading, spacing: 20) {
@@ -31,13 +39,18 @@ struct WelcomeView: View {
                         case .notifications: notificationsStep
                         }
                     }
-                    .padding(20)
+                    .padding(Theme.padding)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .id(step)
+                    .transition(.opacity.combined(with: .move(edge: .trailing)))
                 }
 
                 footer
-                    .padding(20)
+                    .padding(.horizontal, Theme.padding)
+                    .padding(.vertical, 12)
             }
-            .background(Color(.systemGroupedBackground))
+            .animation(.spring(duration: 0.4), value: step)
+            .screenBackground()
             .toolbar {
                 if step != .home {
                     ToolbarItem(placement: .topBarLeading) {
@@ -60,15 +73,16 @@ struct WelcomeView: View {
             )
             if let home {
                 HStack(spacing: 12) {
-                    Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
-                    VStack(alignment: .leading) {
+                    IconTile(symbol: "checkmark", color: TripPhase.enRoute.tint, size: 40)
+                    VStack(alignment: .leading, spacing: 2) {
                         Text(verbatim: home.name).font(.headline)
                         Text(verbatim: home.address).font(.subheadline).foregroundStyle(.secondary)
                     }
                     Spacer()
                     Button("Wijzig") { self.home = nil }
+                        .font(.subheadline.weight(.semibold))
                 }
-                .card()
+                .card(padding: 14)
             } else {
                 PlaceSearchField(prompt: "Zoek je thuisadres") { home = $0 }
             }
@@ -104,26 +118,36 @@ struct WelcomeView: View {
                 title: "Op tijd een seintje",
                 text: "Je krijgt drie meldingen per afspraak: over 10 minuten klaarmaken, klaarmaken en nu weg."
             )
-            VStack(alignment: .leading, spacing: 12) {
-                Label("Meldingen gaan af, ook als de app dicht is", systemImage: "lock.iphone")
-                Label("Een aftelklok op je vergrendelscherm", systemImage: "timer")
-                Label("Vertrektijden zijn schattingen; verkeer en weer kunnen anders uitpakken", systemImage: "info.circle")
+            VStack(alignment: .leading, spacing: 16) {
+                point("Meldingen gaan af, ook als de app dicht is", symbol: "bell.fill", color: TripPhase.go.tint)
+                point("Een aftelklok op je vergrendelscherm", symbol: "timer", color: .accentColor)
+                point("Vertrektijden zijn schattingen; verkeer en weer kunnen anders uitpakken", symbol: "info", color: Color(.systemGray))
             }
-            .font(.subheadline)
             .card()
         }
     }
 
+    private func point(_ text: LocalizedStringKey, symbol: String, color: Color) -> some View {
+        HStack(spacing: 14) {
+            IconTile(symbol: symbol, color: color, size: 36)
+            Text(text).font(.subheadline.weight(.medium))
+        }
+    }
+
     private func header(symbol: String, title: LocalizedStringKey, text: LocalizedStringKey) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 12) {
             Image(systemName: symbol)
-                .font(.system(size: 34, weight: .semibold))
-                .foregroundStyle(Color.accentColor)
+                .font(.system(size: 32, weight: .semibold))
+                .foregroundStyle(.white)
+                .frame(width: 72, height: 72)
+                .background(Theme.brandGradient, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+                .shadow(color: Color.accentColor.opacity(0.35), radius: 14, x: 0, y: 8)
+                .padding(.bottom, 6)
                 .accessibilityHidden(true)
             Text(title).font(.largeTitle.bold())
             Text(text).font(.body).foregroundStyle(.secondary)
         }
-        .padding(.top, 12)
+        .padding(.top, 16)
     }
 
     // MARK: Verder en terug
@@ -134,17 +158,14 @@ struct WelcomeView: View {
             Button("Verder") { step = .modes }
                 .buttonStyle(PrimaryButtonStyle())
                 .disabled(home == nil)
-                .opacity(home == nil ? 0.5 : 1)
         case .modes:
             Button("Verder") { step = selection.hasScooter ? .scooter : .notifications }
                 .buttonStyle(PrimaryButtonStyle())
                 .disabled(selection.isEmpty)
-                .opacity(selection.isEmpty ? 0.5 : 1)
         case .scooter:
             Button("Verder") { step = .notifications }
                 .buttonStyle(PrimaryButtonStyle())
                 .disabled(!selection.scooterComplete)
-                .opacity(selection.scooterComplete ? 1 : 0.5)
         case .notifications:
             VStack(spacing: 10) {
                 Button("Meldingen toestaan") {
@@ -155,7 +176,8 @@ struct WelcomeView: View {
                 }
                 .buttonStyle(PrimaryButtonStyle())
                 Button("Nu niet") { finish() }
-                    .font(.subheadline)
+                    .font(.subheadline.weight(.semibold))
+                    .frame(minHeight: 36)
             }
         }
     }
@@ -251,7 +273,7 @@ struct VehiclePicker: View {
     private static let motorModes: [TransportMode] = [.microcar, .car]
 
     var body: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: 12) {
             ForEach(Self.plainModes) { mode in
                 row(mode: mode)
             }
@@ -270,9 +292,9 @@ struct VehiclePicker: View {
                     Spacer()
                     checkmark(selection.hasScooter)
                 }
-                .card(highlighted: selection.hasScooter)
+                .card(highlighted: selection.hasScooter, padding: 14)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(PressableCardStyle())
             .accessibilityAddTraits(selection.hasScooter ? .isSelected : [])
             ForEach(Self.motorModes) { mode in
                 row(mode: mode)
@@ -297,16 +319,17 @@ struct VehiclePicker: View {
                 Spacer()
                 checkmark(isOn)
             }
-            .card(highlighted: isOn)
+            .card(highlighted: isOn, padding: 14)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(PressableCardStyle())
         .accessibilityAddTraits(isOn ? .isSelected : [])
     }
 
     private func checkmark(_ isOn: Bool) -> some View {
         Image(systemName: isOn ? "checkmark.circle.fill" : "circle")
             .font(.title2)
-            .foregroundStyle(isOn ? Color.accentColor : Color.secondary)
+            .foregroundStyle(isOn ? Color.accentColor : Color(.tertiaryLabel))
+            .contentTransition(.symbolEffect(.replace))
             .accessibilityHidden(true)
     }
 }
@@ -317,14 +340,14 @@ struct ScooterDetailPicker: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Kleur van het kenteken").font(.headline)
+            FieldTitle("Kleur van het kenteken")
             HStack(spacing: 12) {
                 plateOption(.blue, title: "Blauw", subtitle: "Snorfiets, 25 km/u")
                 plateOption(.yellow, title: "Geel", subtitle: "Bromfiets, 45 km/u")
             }
 
             if selection.plate == .blue {
-                Text("Aandrijving").font(.headline).padding(.top, 6)
+                FieldTitle("Aandrijving").padding(.top, 6)
                 Picker("Aandrijving", selection: $selection.propulsion) {
                     Text("Elektrisch").tag(Propulsion?.some(.electric))
                     Text("Benzine").tag(Propulsion?.some(.petrol))
@@ -337,7 +360,7 @@ struct ScooterDetailPicker: View {
                 Label {
                     Text("Navigatie voor de snorfiets is bèta: de kaart kent niet alle snorfietsverboden, zoals in Amsterdam en Utrecht. Let altijd op de borden.")
                 } icon: {
-                    Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+                    Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(Theme.warning)
                 }
                 .font(.footnote)
                 .card()
@@ -359,7 +382,7 @@ struct ScooterDetailPicker: View {
             .frame(maxWidth: .infinity)
             .card(highlighted: isOn)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(PressableCardStyle())
         .accessibilityAddTraits(isOn ? .isSelected : [])
     }
 }

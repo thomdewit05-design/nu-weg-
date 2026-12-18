@@ -25,7 +25,7 @@ struct HomeView: View {
         TimelineView(.periodic(from: .now, by: 30)) { timeline in
             let items = upcoming(at: timeline.date)
             ScrollView {
-                VStack(alignment: .leading, spacing: 22) {
+                VStack(alignment: .leading, spacing: Theme.spacing) {
                     if let first = items.first {
                         NextTripCard(trip: first.trip, arrival: first.arrival, now: timeline.date)
                     } else {
@@ -34,8 +34,10 @@ struct HomeView: View {
 
                     if items.count > 1 {
                         section("Komende afspraken") {
-                            ForEach(Array(items.dropFirst())) { item in
-                                TripRow(trip: item.trip, arrival: item.arrival)
+                            VStack(spacing: 12) {
+                                ForEach(Array(items.dropFirst())) { item in
+                                    TripRow(trip: item.trip, arrival: item.arrival)
+                                }
                             }
                         }
                     }
@@ -51,29 +53,27 @@ struct HomeView: View {
                     WeatherAttributionView()
                         .frame(maxWidth: .infinity)
                 }
-                .padding(20)
+                .padding(.horizontal, Theme.padding)
+                .padding(.top, 8)
+                .padding(.bottom, 24)
             }
         }
-        .background(Color(.systemGroupedBackground))
+        .screenBackground()
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            AdBanner()
+            VStack(spacing: 0) {
+                if !trips.isEmpty {
+                    newTripButton
+                }
+                AdBanner()
+            }
         }
         .navigationTitle("Nu Weg")
         .toolbar {
-            ToolbarItem(placement: .topBarLeading) {
+            ToolbarItem(placement: .topBarTrailing) {
                 NavigationLink(value: Screen.settings) {
-                    Image(systemName: "gearshape")
+                    Image(systemName: "gearshape.fill")
                 }
                 .accessibilityLabel(Text("Instellingen"))
-            }
-            ToolbarItem(placement: .topBarTrailing) {
-                Button {
-                    router.newTripDestinationID = nil
-                    router.showNewTrip = true
-                } label: {
-                    Image(systemName: "plus.circle.fill").font(.title3)
-                }
-                .accessibilityLabel(Text("Nieuwe afspraak"))
             }
         }
         .refreshable {
@@ -84,55 +84,92 @@ struct HomeView: View {
         }
     }
 
+    private func openNewTrip(destination: UUID? = nil) {
+        router.newTripDestinationID = destination
+        router.showNewTrip = true
+    }
+
+    /// Zwevende knop onderaan: de belangrijkste actie van de app.
+    private var newTripButton: some View {
+        Button {
+            openNewTrip()
+        } label: {
+            Label("Nieuwe afspraak", systemImage: "plus")
+                .font(.headline)
+                .padding(.horizontal, 22)
+                .frame(height: 52)
+                .foregroundStyle(.white)
+                .background(Theme.brandGradient, in: Capsule())
+                .shadow(color: Color.accentColor.opacity(0.4), radius: 14, x: 0, y: 8)
+        }
+        .buttonStyle(PressableCardStyle())
+        .padding(.bottom, 10)
+        .padding(.top, 6)
+        .frame(maxWidth: .infinity)
+    }
+
     private var emptyState: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Image(systemName: "clock.badge.checkmark")
-                .font(.system(size: 36, weight: .semibold))
-                .foregroundStyle(Color.accentColor)
-                .accessibilityHidden(true)
+        VStack(spacing: 16) {
+            ZStack {
+                Circle().fill(Color.white.opacity(0.18)).frame(width: 96, height: 96)
+                Image(systemName: "clock.badge.checkmark.fill")
+                    .font(.system(size: 42, weight: .semibold))
+            }
+            .accessibilityHidden(true)
             Text("Waar moet je op tijd zijn?")
                 .font(.title2.bold())
+                .multilineTextAlignment(.center)
             Text("Kies een bestemming en een aankomsttijd. Je ziet per vervoermiddel hoe laat je de deur uit moet.")
-                .foregroundStyle(.secondary)
-            Button("Nieuwe afspraak") {
-                router.newTripDestinationID = nil
-                router.showNewTrip = true
+                .font(.subheadline)
+                .multilineTextAlignment(.center)
+                .opacity(0.9)
+            Button {
+                openNewTrip()
+            } label: {
+                Label("Nieuwe afspraak", systemImage: "plus")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity, minHeight: 54)
+                    .foregroundStyle(Color.accentColor)
+                    .background(Color.white, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
             }
-            .buttonStyle(PrimaryButtonStyle())
+            .buttonStyle(PressableCardStyle())
+            .padding(.top, 4)
         }
-        .card()
+        .frame(maxWidth: .infinity)
+        .heroCard(Theme.brandGradient, shadow: .accentColor, padding: 24)
     }
 
     private func section(_ title: LocalizedStringKey, @ViewBuilder content: () -> some View) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text(title).font(.title3.bold())
+        VStack(alignment: .leading, spacing: 12) {
+            SectionTitle(title)
             content()
         }
     }
 
     private var favoritesRow: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 10) {
+            HStack(spacing: 12) {
                 ForEach(favorites) { place in
                     Button {
-                        router.newTripDestinationID = place.id
-                        router.showNewTrip = true
+                        openNewTrip(destination: place.id)
                     } label: {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Image(systemName: "star.fill").foregroundStyle(.yellow)
-                            Text(verbatim: place.name)
-                                .font(.headline)
-                                .foregroundStyle(.primary)
-                                .lineLimit(1)
-                            Text(verbatim: place.address)
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                                .lineLimit(1)
+                        VStack(alignment: .leading, spacing: 10) {
+                            IconTile(symbol: "star.fill", color: Theme.signal, size: 34)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(verbatim: place.name)
+                                    .font(.headline)
+                                    .foregroundStyle(.primary)
+                                    .lineLimit(1)
+                                Text(verbatim: place.address)
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                                    .lineLimit(1)
+                            }
                         }
-                        .frame(width: 150, alignment: .leading)
-                        .card()
+                        .frame(width: 132, alignment: .leading)
+                        .card(padding: 14)
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(PressableCardStyle())
                     .contextMenu {
                         Button("Verwijder uit vaste bestemmingen", systemImage: "star.slash", role: .destructive) {
                             place.isFavorite = false
@@ -141,13 +178,21 @@ struct HomeView: View {
                     }
                 }
                 if favorites.isEmpty {
-                    Text("Zet bij een nieuwe afspraak het sterretje aan om een bestemming te bewaren.")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .card()
+                    HStack(spacing: 12) {
+                        IconTile(symbol: "star.fill", color: Theme.signal, size: 34)
+                        Text("Zet bij een nieuwe afspraak het sterretje aan om een bestemming te bewaren.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    .card(padding: 14)
+                    .containerRelativeFrame(.horizontal) { width, _ in width - 2 * Theme.padding }
                 }
             }
+            .padding(.horizontal, Theme.padding)
+            .padding(.vertical, 12)
         }
+        .padding(.horizontal, -Theme.padding)
+        .padding(.vertical, -12)
     }
 }
 
@@ -159,7 +204,8 @@ struct UpcomingTrip: Identifiable {
     var sortDate: Date { trip.leadingEstimate?.leave ?? arrival }
 }
 
-/// De eerstvolgende afspraak met de grote aftelklok.
+/// De eerstvolgende afspraak met de grote aftelklok. De kleur volgt de fase: blauw is wachten,
+/// oranje is klaarmaken, rood is nu weg en groen is onderweg.
 struct NextTripCard: View {
     let trip: Trip
     let arrival: Date
@@ -169,58 +215,55 @@ struct NextTripCard: View {
 
     var body: some View {
         let estimate = trip.leadingEstimate.flatMap { $0.arrival == arrival ? $0 : nil }
+        let phase = estimate.map { TripPhase(estimate: $0, departedAt: trip.departedAt, now: now) } ?? .waiting
         NavigationLink(value: trip.chosenMode == nil ? Screen.comparison(trip.id) : Screen.countdown(trip.id)) {
-            VStack(alignment: .leading, spacing: 12) {
-                HStack {
-                    Text(verbatim: trip.title)
-                        .font(.headline)
-                        .foregroundStyle(.primary)
-                        .lineLimit(1)
-                    Spacer()
-                    Text("er zijn om \(TimeText.dayAndClock(arrival))")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+            VStack(alignment: .leading, spacing: 18) {
+                HStack(spacing: 12) {
+                    if let estimate {
+                        ModeIcon(mode: estimate.mode, size: 46, onDark: true)
+                    }
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(verbatim: trip.title)
+                            .font(.title3.weight(.bold))
+                            .lineLimit(1)
+                        Text("er zijn om \(TimeText.dayAndClock(arrival))")
+                            .font(.subheadline.weight(.medium))
+                            .opacity(0.85)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right")
+                        .font(.subheadline.weight(.bold))
+                        .opacity(0.7)
+                        .accessibilityHidden(true)
                 }
 
                 if let estimate {
-                    HStack(alignment: .firstTextBaseline, spacing: 12) {
-                        ModeIcon(mode: estimate.mode, size: 44)
-                        VStack(alignment: .leading, spacing: 0) {
-                            Text(phaseLabel(estimate))
-                                .font(.subheadline.weight(.semibold))
-                                .foregroundStyle(.secondary)
-                            CountdownLabel(estimate: estimate, departedAt: trip.departedAt, now: now)
-                                .font(.system(size: 52, weight: .bold, design: .rounded))
-                                .monospacedDigit()
-                                .minimumScaleFactor(0.5)
-                                .lineLimit(1)
-                                .foregroundStyle(.primary)
-                        }
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text(phaseLabel(estimate))
+                            .font(.subheadline.weight(.semibold))
+                            .opacity(0.9)
+                        CountdownLabel(estimate: estimate, departedAt: trip.departedAt, now: now)
+                            .font(.system(size: 60, weight: .heavy, design: .rounded))
+                            .monospacedDigit()
+                            .minimumScaleFactor(0.5)
+                            .lineLimit(1)
                     }
-                    HStack(spacing: 16) {
-                        Label(String(localized: "klaarmaken \(TimeText.clock(estimate.getReady))"), systemImage: "figure.stand")
-                        Label(String(localized: "deur uit \(TimeText.clock(estimate.leave))"), systemImage: "door.left.hand.open")
-                    }
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    if let rule = estimate.weatherRule {
-                        Label(rule, systemImage: estimate.weatherSymbol)
-                            .font(.subheadline)
-                            .foregroundStyle(.orange)
-                    }
+                    JourneyTimeline(estimate: estimate, now: now, departedAt: trip.departedAt, onDark: true)
+                    WeatherChip(estimate: estimate, onDark: true)
                 } else if planner.calculating.contains(trip.id) {
                     HStack(spacing: 10) {
-                        ProgressView()
-                        Text("Vertrektijd berekenen…").foregroundStyle(.secondary)
+                        ProgressView().tint(.white)
+                        Text("Vertrektijd berekenen…")
                     }
                 } else {
                     Text("Tik om de vertrektijden te bekijken")
-                        .foregroundStyle(.secondary)
+                        .opacity(0.9)
                 }
             }
-            .card(highlighted: true)
+            .heroCard(phase.gradient, shadow: phase.tint)
+            .animation(.easeInOut(duration: 0.5), value: phase)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(PressableCardStyle())
     }
 
     private func phaseLabel(_ estimate: Estimate) -> String {
@@ -266,44 +309,47 @@ struct TripRow: View {
     var body: some View {
         let estimate = trip.leadingEstimate.flatMap { $0.arrival == arrival ? $0 : nil }
         NavigationLink(value: Screen.comparison(trip.id)) {
-            HStack(spacing: 12) {
+            HStack(spacing: 14) {
                 if let estimate {
-                    ModeIcon(mode: estimate.mode, size: 36)
+                    ModeIcon(mode: estimate.mode, size: 44)
                 } else {
-                    Image(systemName: "calendar")
-                        .frame(width: 36, height: 36)
-                        .foregroundStyle(.secondary)
+                    IconTile(symbol: "calendar", color: Color(.systemGray3), size: 44)
                 }
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: 3) {
                     HStack(spacing: 6) {
                         Text(verbatim: trip.title).font(.headline).foregroundStyle(.primary).lineLimit(1)
                         if trip.isRecurring {
-                            Image(systemName: "repeat").font(.caption).foregroundStyle(.secondary)
+                            Image(systemName: "repeat").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                                 .accessibilityLabel(Text("Herhaalt"))
                         }
                         if trip.source == .calendar {
-                            Image(systemName: "calendar").font(.caption).foregroundStyle(.secondary)
+                            Image(systemName: "calendar").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                                 .accessibilityLabel(Text("Uit je agenda"))
                         }
                     }
                     Text("er zijn om \(TimeText.dayAndClock(arrival))")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
+                        .lineLimit(1)
                 }
-                Spacer()
+                Spacer(minLength: 4)
                 if let estimate {
-                    VStack(alignment: .trailing, spacing: 2) {
+                    VStack(alignment: .trailing, spacing: 0) {
                         Text("deur uit").font(.caption).foregroundStyle(.secondary)
                         Text(verbatim: TimeText.clock(estimate.leave))
-                            .font(.title3.weight(.semibold))
+                            .font(.system(size: 24, weight: .bold, design: .rounded))
                             .monospacedDigit()
                             .foregroundStyle(.primary)
                     }
                 }
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.bold))
+                    .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
             }
-            .card()
+            .card(padding: 14)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(PressableCardStyle())
         .contextMenu {
             Button("Verwijder afspraak", systemImage: "trash", role: .destructive) {
                 delete()

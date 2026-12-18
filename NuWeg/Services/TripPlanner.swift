@@ -29,6 +29,8 @@ final class TripPlanner {
     // MARK: Eén afspraak
 
     func recalculate(_ trip: Trip, in context: ModelContext, isPremium: Bool, notifyShift: Bool = true) async {
+        // Voorbeeldgegevens voor schermafbeeldingen blijven zoals ze zijn.
+        guard !DemoMode.isActive else { return }
         // Onderweg verandert er niets meer aan de vertrektijd.
         guard trip.departedAt == nil else { return }
         guard let arrival = trip.nextArrival(),
@@ -206,6 +208,8 @@ final class TripPlanner {
     /// Rekent opnieuw voor alles wat binnen 48 uur vertrekt en werkt meldingen, widget en klok bij.
     /// Wordt aangeroepen bij het openen van de app en op de achtergrond.
     func refreshAll(in context: ModelContext, isPremium: Bool, force: Bool = false) async {
+        // Voorbeeldgegevens voor schermafbeeldingen blijven zoals ze zijn.
+        guard !DemoMode.isActive else { return }
         let now = Date()
         let horizon = now.addingTimeInterval(NotificationPlanner.horizon)
         for trip in context.allTrips() {
@@ -220,6 +224,8 @@ final class TripPlanner {
 
     /// Meldingen, widget, aftelklok en de volgende achtergrondtaak.
     func syncOutputs(in context: ModelContext) async {
+        // Voorbeeldgegevens voor schermafbeeldingen blijven zoals ze zijn.
+        guard !DemoMode.isActive else { return }
         let now = Date()
         let horizon = now.addingTimeInterval(NotificationPlanner.horizon)
         var infos: [NotificationScheduler.DepartureInfo] = []

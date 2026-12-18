@@ -94,27 +94,33 @@ struct NavigationScreen: View {
     }
 
     private var preparing: some View {
-        VStack(spacing: 16) {
-            ProgressView().controlSize(.large)
-            Text("Route berekenen…").font(.headline)
-            VehicleChip(mode: request.mode)
+        VStack(spacing: 18) {
+            ModeIcon(mode: request.mode, size: 84)
+                .shadow(color: request.mode.color.opacity(0.4), radius: 18, x: 0, y: 10)
+            ProgressView().controlSize(.large).padding(.top, 8)
+            Text("Route berekenen…").font(.title3.weight(.semibold))
+            Text(verbatim: request.destinationName).foregroundStyle(.secondary)
             Button("Annuleer", action: close)
+                .font(.headline)
                 .padding(.top, 20)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color(.systemGroupedBackground))
+        .screenBackground()
     }
 
     private var arrived: some View {
         VStack(spacing: 16) {
-            Image(systemName: "flag.checkered.circle.fill")
-                .font(.system(size: 72))
-                .foregroundStyle(.green)
-            Text("Je bent er").font(.largeTitle.bold())
-            Text(verbatim: request.destinationName).foregroundStyle(.secondary)
+            Image(systemName: "flag.checkered")
+                .font(.system(size: 52, weight: .bold))
+                .frame(width: 130, height: 130)
+                .background(Color.white.opacity(0.2), in: Circle())
+                .accessibilityHidden(true)
+            Text("Je bent er").font(.system(size: 40, weight: .heavy, design: .rounded))
+            Text(verbatim: request.destinationName).font(.title3.weight(.medium)).opacity(0.9)
         }
+        .foregroundStyle(.white)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color(.systemGroupedBackground))
+        .background(TripPhase.enRoute.gradient.ignoresSafeArea())
     }
 
     // MARK: Acties
@@ -173,6 +179,7 @@ struct VehicleChip: View {
         .padding(.trailing, 12)
         .padding(.vertical, 6)
         .background(.thickMaterial, in: Capsule())
+        .shadow(color: .black.opacity(0.12), radius: 8, y: 3)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Text("Voertuig: \(mode.localizedName)"))
     }
@@ -194,8 +201,10 @@ struct RouteOverviewPanel: View {
                 Button(action: onClose) {
                     Image(systemName: "xmark")
                         .font(.headline)
+                        .foregroundStyle(.primary)
                         .frame(width: 44, height: 44)
                         .background(.thickMaterial, in: Circle())
+                        .shadow(color: .black.opacity(0.12), radius: 8, y: 3)
                 }
                 .accessibilityLabel(Text("Sluit"))
             }
@@ -206,13 +215,18 @@ struct RouteOverviewPanel: View {
 
             VStack(alignment: .leading, spacing: 14) {
                 Text(verbatim: engine.request.destinationName)
-                    .font(.title3.bold())
+                    .font(.title2.bold())
                     .lineLimit(2)
 
                 if let summary = engine.routeSummary {
-                    Text(verbatim: "\(TimeText.minutes(Int((summary.durationSeconds / 60).rounded(.up)))) · \(TimeText.distance(summary.distanceMeters))")
-                        .font(.headline)
-                        .foregroundStyle(.secondary)
+                    HStack(alignment: .firstTextBaseline, spacing: 10) {
+                        Text(verbatim: TimeText.minutes(Int((summary.durationSeconds / 60).rounded(.up))))
+                            .font(.system(size: 34, weight: .heavy, design: .rounded))
+                            .monospacedDigit()
+                        Text(verbatim: TimeText.distance(summary.distanceMeters))
+                            .font(.title3.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                    }
                 }
 
                 if let surfaces = engine.surfaces {
@@ -225,7 +239,7 @@ struct RouteOverviewPanel: View {
                             ? LocalizedStringKey("Bèta: de route kan over een pad lopen waar je snorfiets niet mag komen, zoals een onverplicht fietspad of een fietspad met rijbaanplicht. Let op de borden.")
                             : LocalizedStringKey("Bèta: de route kan over een fietspad lopen waar snorfietsen naar de rijbaan moeten, zoals in Amsterdam en Utrecht. Let op de borden."))
                     } icon: {
-                        Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+                        Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(Theme.warning)
                     }
                     .font(.footnote)
                 }
@@ -240,7 +254,8 @@ struct RouteOverviewPanel: View {
                 .buttonStyle(PrimaryButtonStyle())
             }
             .padding(20)
-            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+            .shadow(color: .black.opacity(0.18), radius: 18, y: 6)
             .padding(12)
         }
     }
@@ -368,8 +383,9 @@ struct DrivingOverlay: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity)
-        .background(Color(.systemBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .shadow(color: .black.opacity(0.2), radius: 8, y: 2)
+        .foregroundStyle(.white)
+        .background(Theme.brandGradient, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .shadow(color: .black.opacity(0.25), radius: 12, y: 4)
         .accessibilityElement(children: .combine)
     }
 
@@ -412,7 +428,7 @@ struct DrivingOverlay: View {
                     }
                     .frame(maxWidth: .infinity, minHeight: 72)
                     .foregroundStyle(.primary)
-                    .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                    .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
                 }
                 .frame(maxWidth: 130)
 
@@ -422,14 +438,14 @@ struct DrivingOverlay: View {
                         .font(.title2.bold())
                         .frame(maxWidth: .infinity, minHeight: 72)
                         .foregroundStyle(.white)
-                        .background(Color.red, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                        .background(TripPhase.go.gradient, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
                 }
                 .accessibilityLabel(Text("Stop navigatie"))
             }
         }
         .padding(16)
-        .background(Color(.systemBackground), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .shadow(color: .black.opacity(0.2), radius: 8, y: -2)
+        .background(Color(.systemBackground), in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .shadow(color: .black.opacity(0.22), radius: 14, y: -2)
     }
 
     private func metric(_ value: String, label: LocalizedStringKey) -> some View {
@@ -532,12 +548,8 @@ struct TermsSheet: View {
 
     private func rule(_ symbol: String, _ text: LocalizedStringKey) -> some View {
         HStack(alignment: .top, spacing: 14) {
-            Image(systemName: symbol)
-                .font(.title3)
-                .foregroundStyle(Color.accentColor)
-                .frame(width: 30)
-                .accessibilityHidden(true)
-            Text(text)
+            IconTile(symbol: symbol, color: .accentColor, size: 38)
+            Text(text).frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 }
@@ -553,8 +565,10 @@ struct NavigationFailureView: View {
     var body: some View {
         VStack(spacing: 18) {
             Image(systemName: symbol)
-                .font(.system(size: 52))
-                .foregroundStyle(.orange)
+                .font(.system(size: 44, weight: .semibold))
+                .foregroundStyle(Theme.warning)
+                .frame(width: 110, height: 110)
+                .background(Theme.warning.opacity(0.14), in: Circle())
                 .accessibilityHidden(true)
             Text(title).font(.title2.bold()).multilineTextAlignment(.center)
             Text(verbatim: message)
@@ -605,7 +619,7 @@ struct NavigationFailureView: View {
         }
         .padding(28)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color(.systemGroupedBackground))
+        .screenBackground()
     }
 
     private var offersMaps: Bool {

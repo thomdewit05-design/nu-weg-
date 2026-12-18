@@ -3,7 +3,7 @@ import SwiftUI
 
 struct RootView: View {
     @State private var router = AppRouter.shared
-    @State private var onboarded = Preferences.isOnboarded
+    @State private var onboarded = DemoMode.isActive ? !DemoMode.showsWelcome : Preferences.isOnboarded
 
     var body: some View {
         Group {
@@ -35,6 +35,7 @@ struct RootView: View {
             }
         }
         .tint(.accentColor)
+        .fontDesign(.rounded)
     }
 }
 

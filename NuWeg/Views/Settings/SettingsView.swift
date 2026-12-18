@@ -33,8 +33,8 @@ struct SettingsView: View {
                         ProfileSettingsView(profile: profile)
                     } label: {
                         HStack(spacing: 12) {
-                            ModeIcon(mode: profile.mode, size: 32)
-                            VStack(alignment: .leading) {
+                            ModeIcon(mode: profile.mode, size: 36)
+                            VStack(alignment: .leading, spacing: 2) {
                                 HStack(spacing: 6) {
                                     Text(verbatim: profile.mode.localizedName)
                                     if profile.mode.isBeta { BetaBadge() }
@@ -46,7 +46,11 @@ struct SettingsView: View {
                         }
                     }
                 }
-                Button("Vervoermiddelen kiezen") { editingVehicles = true }
+                Button {
+                    editingVehicles = true
+                } label: {
+                    SettingsLabel("Vervoermiddelen kiezen", symbol: "plus", color: .accentColor)
+                }
             }
 
             Section {
@@ -61,12 +65,17 @@ struct SettingsView: View {
                 Button {
                     editingHome = true
                 } label: {
-                    LabeledContent("Thuisadres") {
+                    LabeledContent {
                         Text(verbatim: homes.first?.address ?? String(localized: "Niet ingesteld"))
+                            .lineLimit(1)
+                    } label: {
+                        SettingsLabel("Thuisadres", symbol: "house.fill", color: .accentColor)
                     }
                 }
                 .foregroundStyle(.primary)
-                Toggle("Ik heb een garage", isOn: $hasGarage)
+                Toggle(isOn: $hasGarage) {
+                    SettingsLabel("Ik heb een garage", symbol: "door.garage.closed", color: Color(.systemGray))
+                }
                     .onChange(of: hasGarage) { _, value in
                         Preferences.hasGarage = value
                         recalculate()
@@ -80,7 +89,7 @@ struct SettingsView: View {
             Section {
                 Toggle(isOn: $calendarSync) {
                     HStack {
-                        Text("Agenda-koppeling")
+                        SettingsLabel("Agenda-koppeling", symbol: "calendar", color: Color(red: 0.92, green: 0.30, blue: 0.32))
                         if !premium.isPremium { PremiumTag() }
                     }
                 }
@@ -103,8 +112,10 @@ struct SettingsView: View {
                         Preferences.useGoogleMaps = value
                     }
                 }
-                LabeledContent("Gemelde plekken") {
+                LabeledContent {
                     Text(verbatim: String(avoidedCount))
+                } label: {
+                    SettingsLabel("Gemelde plekken", symbol: "hand.raised.fill", color: Theme.warning)
                 }
                 if avoidedCount > 0 {
                     Button("Wis gemelde plekken", role: .destructive) {
@@ -119,17 +130,26 @@ struct SettingsView: View {
             }
 
             Section("Taal") {
-                Button("Taal wijzigen in iOS-instellingen") {
+                Button {
                     if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                } label: {
+                    SettingsLabel("Taal wijzigen in iOS-instellingen", symbol: "globe", color: TripPhase.enRoute.tint)
                 }
+                .foregroundStyle(.primary)
             }
 
             Section {
                 if let url = AppConfig.privacyURL {
-                    Link("Privacybeleid", destination: url)
+                    Link(destination: url) {
+                        SettingsLabel("Privacybeleid", symbol: "hand.raised.fill", color: .accentColor)
+                    }
+                    .foregroundStyle(.primary)
                 }
                 if let url = AppConfig.termsURL {
-                    Link("Voorwaarden", destination: url)
+                    Link(destination: url) {
+                        SettingsLabel("Voorwaarden", symbol: "doc.text.fill", color: Color(.systemGray))
+                    }
+                    .foregroundStyle(.primary)
                 }
                 if ads.privacyOptionsAvailable, !premium.isPremium {
                     Button("Advertentievoorkeuren") {
@@ -143,6 +163,8 @@ struct SettingsView: View {
                 Text("Je afspraken en instellingen blijven op je toestel. Alleen het begin- en eindpunt van een route gaan naar de routedienst. Vertrektijden zijn schattingen, geen garantie.")
             }
         }
+        .scrollContentBackground(.hidden)
+        .screenBackground()
         .navigationTitle("Instellingen")
         .sheet(isPresented: $editingHome) {
             HomeAddressSheet()
@@ -163,24 +185,35 @@ struct SettingsView: View {
     @ViewBuilder private var premiumSection: some View {
         Section {
             if premium.isPremium {
-                Label("Premium is actief", systemImage: "checkmark.seal.fill")
-                    .foregroundStyle(.green)
+                HStack(spacing: 12) {
+                    IconTile(symbol: "crown.fill", color: Theme.signal, size: 36)
+                    Text("Premium is actief").font(.headline)
+                    Spacer()
+                    Image(systemName: "checkmark.seal.fill").foregroundStyle(TripPhase.enRoute.tint)
+                }
             } else {
                 Button {
                     router.showPremium = true
                 } label: {
-                    HStack(spacing: 12) {
-                        Image(systemName: "sparkles")
-                            .font(.title2)
-                            .foregroundStyle(Color.accentColor)
+                    HStack(spacing: 14) {
+                        Image(systemName: "crown.fill")
+                            .font(.title3.weight(.semibold))
+                            .foregroundStyle(Theme.signal)
+                            .frame(width: 44, height: 44)
+                            .background(Color.white.opacity(0.18), in: Circle())
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Nu Weg Premium").font(.headline).foregroundStyle(.primary)
+                            Text("Nu Weg Premium").font(.headline)
                             Text("Agenda-koppeling, lerend tempo, geen advertenties")
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .opacity(0.9)
                         }
+                        Spacer(minLength: 0)
+                        Image(systemName: "chevron.right").font(.footnote.weight(.bold)).opacity(0.7)
                     }
+                    .foregroundStyle(.white)
+                    .padding(.vertical, 6)
                 }
+                .listRowBackground(Theme.brandGradient)
             }
         }
     }
@@ -220,12 +253,32 @@ struct SettingsView: View {
 
 struct PremiumTag: View {
     var body: some View {
-        Text("Premium")
+        Label("Premium", systemImage: "crown.fill")
             .font(.caption2.weight(.bold))
-            .padding(.horizontal, 6)
-            .padding(.vertical, 2)
-            .background(Color.accentColor.opacity(0.16), in: Capsule())
-            .foregroundStyle(Color.accentColor)
+            .padding(.horizontal, 7)
+            .padding(.vertical, 3)
+            .background(Theme.signal.opacity(0.22), in: Capsule())
+            .foregroundStyle(Color(red: 0.62, green: 0.42, blue: 0.0))
+    }
+}
+
+/// Regel in Instellingen met een gekleurd pictogram ervoor.
+struct SettingsLabel: View {
+    let title: LocalizedStringKey
+    let symbol: String
+    let color: Color
+
+    init(_ title: LocalizedStringKey, symbol: String, color: Color) {
+        self.title = title
+        self.symbol = symbol
+        self.color = color
+    }
+
+    var body: some View {
+        HStack(spacing: 12) {
+            IconTile(symbol: symbol, color: color, size: 30)
+            Text(title).foregroundStyle(.primary)
+        }
     }
 }
 
@@ -307,6 +360,8 @@ struct ProfileSettingsView: View {
                 Button("Standaardwaarden herstellen") { profile.resetToDefaults() }
             }
         }
+        .scrollContentBackground(.hidden)
+        .screenBackground()
         .navigationTitle(profile.mode.localizedName)
         .navigationBarTitleDisplayMode(.inline)
         .onDisappear {
@@ -346,9 +401,9 @@ struct HomeAddressSheet: View {
                     }
                     dismiss()
                 }
-                .padding(20)
+                .padding(Theme.padding)
             }
-            .background(Color(.systemGroupedBackground))
+            .screenBackground()
             .navigationTitle("Thuisadres")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -375,9 +430,9 @@ struct VehicleSheet: View {
                         ScooterDetailPicker(selection: $selection)
                     }
                 }
-                .padding(20)
+                .padding(Theme.padding)
             }
-            .background(Color(.systemGroupedBackground))
+            .screenBackground()
             .navigationTitle("Vervoermiddelen")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

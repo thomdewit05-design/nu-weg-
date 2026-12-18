@@ -37,12 +37,14 @@ struct ComparisonView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 header
+                let longest = estimates.map(\.adjustedTravelMinutes).max() ?? 0
 
                 if estimates.isEmpty, planner.calculating.contains(trip.id) {
-                    HStack(spacing: 10) {
+                    HStack(spacing: 12) {
                         ProgressView()
                         Text("Vertrektijden berekenen…").foregroundStyle(.secondary)
                     }
+                    .frame(maxWidth: .infinity, minHeight: 60)
                     .card()
                 }
 
@@ -53,10 +55,11 @@ struct ComparisonView: View {
                         ComparisonCard(
                             estimate: estimate,
                             isLatest: index == 0 && estimates.count > 1,
-                            isChosen: trip.chosenMode == estimate.mode
+                            isChosen: trip.chosenMode == estimate.mode,
+                            longestMinutes: longest
                         )
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(PressableCardStyle())
                 }
 
                 if !mapData.isReady {
@@ -65,13 +68,13 @@ struct ComparisonView: View {
 
                 ForEach(missing, id: \.mode) { item in
                     HStack(spacing: 14) {
-                        ModeIcon(mode: item.mode, size: 36).opacity(0.5)
+                        ModeIcon(mode: item.mode, size: 44).saturation(0).opacity(0.55)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(verbatim: item.mode.localizedName).font(.headline)
                             Text(verbatim: item.error.message).font(.subheadline).foregroundStyle(.secondary)
                         }
                     }
-                    .card()
+                    .card(padding: 14)
                 }
 
                 if estimates.isEmpty, missing.isEmpty, !planner.calculating.contains(trip.id) {
@@ -80,14 +83,16 @@ struct ComparisonView: View {
                         .card()
                 }
 
-                Text("Vertrektijden zijn schattingen. Verkeer, weer en drukte kunnen anders uitpakken.")
+                Label("Vertrektijden zijn schattingen. Verkeer, weer en drukte kunnen anders uitpakken.", systemImage: "info.circle")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
+                    .padding(.top, 6)
                 WeatherAttributionView()
             }
-            .padding(20)
+            .padding(.horizontal, Theme.padding)
+            .padding(.bottom, 24)
         }
-        .background(Color(.systemGroupedBackground))
+        .screenBackground()
         .safeAreaInset(edge: .bottom, spacing: 0) {
             AdBanner()
         }
@@ -119,11 +124,25 @@ struct ComparisonView: View {
     }
 
     private var header: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(verbatim: trip.title).font(.title2.bold())
+        VStack(alignment: .leading, spacing: 10) {
+            Text(verbatim: trip.title)
+                .font(.largeTitle.bold())
+                .lineLimit(2)
+                .minimumScaleFactor(0.7)
             if let arrival {
-                Text("Er zijn om \(TimeText.dayAndClock(arrival)) · \(slackText)")
-                    .foregroundStyle(.secondary)
+                HStack(spacing: 8) {
+                    Label(String(localized: "Er zijn om \(TimeText.dayAndClock(arrival))"), systemImage: "flag.checkered")
+                        .font(.subheadline.weight(.semibold))
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 7)
+                        .foregroundStyle(.white)
+                        .background(Theme.brandGradient, in: Capsule())
+                    Text(verbatim: slackText)
+                        .font(.subheadline.weight(.medium))
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 7)
+                        .background(Color(.secondarySystemGroupedBackground), in: Capsule())
+                }
             }
             if let destination = trip.destination, !destination.address.isEmpty {
                 Label(destination.address, systemImage: "mappin.and.ellipse")
@@ -131,7 +150,8 @@ struct ComparisonView: View {
                     .foregroundStyle(.secondary)
             }
         }
-        .padding(.bottom, 4)
+        .padding(.top, 4)
+        .padding(.bottom, 8)
     }
 
     private var slackText: String {
@@ -169,12 +189,19 @@ struct ComparisonCard: View {
     let estimate: Estimate
     let isLatest: Bool
     let isChosen: Bool
+    /// De langste reistijd in de lijst; daarmee is de balk van elk vervoermiddel te vergelijken.
+    var longestMinutes = 0
+
+    private var share: Double {
+        guard longestMinutes > 0 else { return 0 }
+        return min(1, max(0.06, Double(estimate.adjustedTravelMinutes) / Double(longestMinutes)))
+    }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 14) {
-                ModeIcon(mode: estimate.mode)
-                VStack(alignment: .leading, spacing: 2) {
+                ModeIcon(mode: estimate.mode, size: 50)
+                VStack(alignment: .leading, spacing: 3) {
                     HStack(spacing: 6) {
                         Text(verbatim: estimate.mode.localizedName).font(.headline)
                         if estimate.mode.isBeta { BetaBadge() }
@@ -183,42 +210,44 @@ struct ComparisonCard: View {
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
-                Spacer()
-                VStack(alignment: .trailing, spacing: 0) {
-                    Text("deur uit").font(.caption).foregroundStyle(.secondary)
+                Spacer(minLength: 4)
+                VStack(alignment: .trailing, spacing: -2) {
+                    Text("deur uit").font(.caption.weight(.medium)).foregroundStyle(.secondary)
                     Text(verbatim: TimeText.clock(estimate.leave))
-                        .font(.system(size: 30, weight: .bold, design: .rounded))
+                        .font(.system(size: 34, weight: .heavy, design: .rounded))
                         .monospacedDigit()
                 }
             }
 
-            HStack(spacing: 12) {
+            // Balk: hoe lang dit vervoermiddel onderweg is, vergeleken met het langzaamste.
+            GeometryReader { proxy in
+                ZStack(alignment: .leading) {
+                    Capsule().fill(Color(.systemFill))
+                    Capsule().fill(estimate.mode.color.gradient).frame(width: proxy.size.width * share)
+                }
+            }
+            .frame(height: 6)
+            .accessibilityHidden(true)
+
+            HStack(spacing: 8) {
                 Label(String(localized: "klaarmaken \(TimeText.clock(estimate.getReady))"), systemImage: "figure.stand")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-                Spacer()
+                Spacer(minLength: 4)
                 if isLatest {
-                    Text("Laatst weg")
-                        .font(.caption.weight(.bold))
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 3)
-                        .background(Color.accentColor.opacity(0.16), in: Capsule())
-                        .foregroundStyle(Color.accentColor)
+                    Pill(text: "Laatst weg")
                 }
                 if isChosen {
                     Image(systemName: "checkmark.circle.fill")
+                        .font(.title3)
                         .foregroundStyle(Color.accentColor)
                         .accessibilityLabel(Text("Gekozen"))
                 }
             }
 
-            if let rule = estimate.weatherRule {
-                Label(rule, systemImage: estimate.weatherSymbol)
-                    .font(.subheadline)
-                    .foregroundStyle(.orange)
-            }
+            WeatherChip(estimate: estimate)
         }
-        .card(highlighted: isLatest || isChosen)
+        .card(highlighted: isChosen || (isLatest && !isChosen))
         .accessibilityElement(children: .combine)
         .accessibilityHint(Text("Kies dit vervoermiddel en start het aftellen"))
     }
