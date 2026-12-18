@@ -85,6 +85,8 @@
 	</array>
 	<key>NWAppGroup</key>
 	<string>$(APP_GROUP)</string>
+	<key>NWMapDataPath</key>
+	<string>$(MAP_DATA_PATH)</string>
 	<key>NWRouteProxyHost</key>
 	<string>$(ROUTE_PROXY_HOST)</string>
 	<key>NWProxyClientID</key>

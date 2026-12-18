@@ -15,14 +15,21 @@ enum AppConfig {
         string("NWRouteProxyHost").flatMap { URL(string: "https://\($0)") }
     }
 
-    static var isRouteServiceConfigured: Bool { proxyBaseURL != nil }
-
-    static var routeURL: URL? { proxyBaseURL?.appendingPathComponent("route") }
-    static var traceAttributesURL: URL? { proxyBaseURL?.appendingPathComponent("trace_attributes") }
     static var remoteConfigURL: URL? { proxyBaseURL?.appendingPathComponent("config.json") }
 
+    /// Waar de kaartgegevens voor routes op het toestel te downloaden zijn (zie
+    /// `.github/workflows/build-map-data.yml`). Een gewoon bestand, geen dienst met een sleutel.
+    static func mapDataURL(file: String) -> URL? {
+        string("NWMapDataPath").flatMap { URL(string: "https://\($0)/\(file)") }
+    }
+
+    /// Het kaartbeeld tijdens het navigeren. Standaard de gratis kaart van OpenFreeMap
+    /// (OpenStreetMap-gegevens, geen sleutel nodig); met een eigen tussenstation die kaart.
     static func mapStyleURL(dark: Bool) -> URL? {
-        proxyBaseURL?.appendingPathComponent(dark ? "style-dark.json" : "style.json")
+        if let proxyBaseURL {
+            return proxyBaseURL.appendingPathComponent(dark ? "style-dark.json" : "style.json")
+        }
+        return URL(string: "https://tiles.openfreemap.org/styles/\(dark ? "dark" : "liberty")")
     }
 
     /// Publiek kenmerk van de app voor het tussenstation. Geen geheim: het remt alleen toevallig misbruik af.

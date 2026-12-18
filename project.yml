@@ -23,6 +23,9 @@ packages:
   Ferrostar:
     url: https://github.com/stadiamaps/ferrostar
     minorVersion: 0.61.0
+  ValhallaMobile:
+    url: https://github.com/Rallista/valhalla-mobile
+    minorVersion: 0.6.6
   GoogleMobileAds:
     url: https://github.com/googleads/swift-package-manager-google-mobile-ads
     majorVersion: 12.0.0
@@ -47,6 +50,8 @@ targets:
         product: FerrostarMapLibreUI
       - package: Ferrostar
         product: FerrostarSwiftUI
+      - package: ValhallaMobile
+        product: Valhalla
       - package: GoogleMobileAds
         product: GoogleMobileAds
       - package: GoogleUserMessagingPlatform

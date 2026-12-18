@@ -51,7 +51,7 @@ final class NavigationEngine {
     private(set) var phase: Phase = .preparing
     private(set) var navigationState: NavigationState?
     private(set) var previewRoute: Route?
-    private(set) var routeSummary: Valhalla.RouteSummary?
+    private(set) var routeSummary: ValhallaAPI.RouteSummary?
     private(set) var surfaces: RouteSurfaceSummary?
     private(set) var isOffline = false
     private(set) var avoidedConfirmation = false
@@ -84,7 +84,7 @@ final class NavigationEngine {
     /// Controleert de limieten, bepaalt de huidige plek en haalt de route op.
     func prepare(isPremium: Bool) async {
         phase = .preparing
-        guard AppConfig.isRouteServiceConfigured else {
+        guard MapDataFiles.isInstalled else {
             phase = .failed(.notConfigured)
             return
         }
@@ -209,7 +209,7 @@ final class NavigationEngine {
     }
 
     /// Een route (eerste of herberekend) is binnen: overzicht van de padsoorten ophalen.
-    private func routeLoaded(_ summary: Valhalla.RouteSummary, costing: String) {
+    private func routeLoaded(_ summary: ValhallaAPI.RouteSummary, costing: String) {
         routeSummary = summary
         surfaces = nil
         totalRouteMeters = summary.distanceMeters
@@ -371,14 +371,14 @@ final class NuWegRouteProvider: CustomRouteProvider {
     private let profile: RoutingProfile
     private let speedKmh: Double?
     private let destination: GeoPoint
-    private let onRoute: (Valhalla.RouteSummary) -> Void
+    private let onRoute: (ValhallaAPI.RouteSummary) -> Void
 
     init(
         mode: TransportMode,
         profile: RoutingProfile,
         speedKmh: Double?,
         destination: GeoPoint,
-        onRoute: @escaping (Valhalla.RouteSummary) -> Void
+        onRoute: @escaping (ValhallaAPI.RouteSummary) -> Void
     ) {
         self.mode = mode
         self.profile = profile

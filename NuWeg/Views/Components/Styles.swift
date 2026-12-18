@@ -149,7 +149,7 @@ extension TravelTimeError {
     var message: String {
         switch self {
         case .noRoute: String(localized: "Geen route voor dit voertuig")
-        case .notConfigured: String(localized: "Routedienst nog niet ingesteld")
+        case .notConfigured: String(localized: "Kaartgegevens nog niet gedownload")
         case .creditExhausted: String(localized: "Routedienst tijdelijk niet beschikbaar")
         case .offline: String(localized: "Geen verbinding")
         case .other: String(localized: "Reistijd niet beschikbaar")

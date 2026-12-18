@@ -1,7 +1,7 @@
 import Foundation
 
 /// Bouwt verzoeken voor de routedienst en leest de antwoorden. Geen netwerk: dat doet `RouteService`.
-public enum Valhalla {
+public enum ValhallaAPI {
     /// Verzoek voor een route in het formaat dat ook de navigatie gebruikt (OSRM met aanwijzingen),
     /// zodat vertrektijd en navigatie op dezelfde route zijn gebaseerd.
     public static func routeRequestBody(

@@ -6,8 +6,12 @@ APP_BUNDLE_ID = nl.nuweg.app
 APP_GROUP = group.$(APP_BUNDLE_ID)
 DEVELOPMENT_TEAM =
 
-// Tussenstation (Cloudflare Worker) dat de sleutel van de routedienst bewaart. Zonder https://.
-// Leeg = nog niet ingesteld: de app toont dan "Routedienst nog niet ingesteld".
+// Waar de app de kaartgegevens voor routes op het toestel downloadt (release "kaartdata", gebouwd door
+// de workflow Kaartgegevens bouwen). Zonder https://. Geen sleutel nodig.
+MAP_DATA_PATH = github.com/thomdewit05-design/nu-weg-/releases/download/kaartdata
+
+// Optioneel tussenstation (Cloudflare Worker) voor instellingen op afstand en een eigen kaart. Zonder https://.
+// Leeg = niet gebruikt: routes worden op het toestel berekend en de kaart komt van OpenFreeMap.
 ROUTE_PROXY_HOST =
 PROXY_CLIENT_ID = nuweg-ios
 

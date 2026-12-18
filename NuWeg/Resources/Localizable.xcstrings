@@ -621,16 +621,6 @@
         }
       }
     },
-    "De routedienst is in deze versie nog niet gekoppeld.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The routing service is not connected in this version yet."
-          }
-        }
-      }
-    },
     "De routedienst is op dit moment niet bereikbaar. Je kunt de route openen in Apple Kaarten.": {
       "localizations": {
         "en": {
@@ -671,6 +661,46 @@
         }
       }
     },
+    "Download": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download"
+          }
+        }
+      }
+    },
+    "Download (%@ MB)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download (%@ MB)"
+          }
+        }
+      }
+    },
+    "Download eerst de kaartgegevens van Nederland. Daarna rekent de app de route uit op je toestel.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First download the map data of the Netherlands. After that the app calculates the route on your device."
+          }
+        }
+      }
+    },
+    "Downloaden is niet gelukt. Controleer je verbinding en probeer het opnieuw.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The download failed. Check your connection and try again."
+          }
+        }
+      }
+    },
     "E-bike": {
       "localizations": {
         "en": {
@@ -687,16 +717,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "A countdown on your Lock Screen"
-          }
-        }
-      }
-    },
-    "Een route berekenen kan alleen met internet. Probeer het opnieuw als je weer bereik hebt.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Calculating a route needs an internet connection. Try again when you're back online."
           }
         }
       }
@@ -801,6 +821,16 @@
         }
       }
     },
+    "Er is geen verbinding. Probeer het opnieuw als je weer bereik hebt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is no connection. Try again when you're back online."
+          }
+        }
+      }
+    },
     "Er zijn": {
       "localizations": {
         "en": {
@@ -893,6 +923,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Continue"
+          }
+        }
+      }
+    },
+    "Gebruik bij voorkeur wifi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preferably use Wi-Fi."
           }
         }
       }
@@ -1247,12 +1287,92 @@
         }
       }
     },
+    "Je kunt de app intussen gewoon gebruiken.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can keep using the app in the meantime."
+          }
+        }
+      }
+    },
     "Je plek is niet te bepalen": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Can't determine your location"
+          }
+        }
+      }
+    },
+    "Kaartgegevens": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Map data"
+          }
+        }
+      }
+    },
+    "Kaartgegevens downloaden…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloading map data…"
+          }
+        }
+      }
+    },
+    "Kaartgegevens nodig": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Map data needed"
+          }
+        }
+      }
+    },
+    "Kaartgegevens nog niet gedownload": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Map data not downloaded yet"
+          }
+        }
+      }
+    },
+    "Kaartgegevens staan op je toestel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Map data is on your device"
+          }
+        }
+      }
+    },
+    "Kaartgegevens verwijderen?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete map data?"
+          }
+        }
+      }
+    },
+    "Kaartgegevens © OpenStreetMap-bijdragers.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Map data © OpenStreetMap contributors."
           }
         }
       }
@@ -1497,16 +1617,6 @@
         }
       }
     },
-    "Navigatie is nog niet ingesteld": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Navigation isn't set up yet"
-          }
-        }
-      }
-    },
     "Navigatie staat tijdelijk uit. Je kunt de route openen in Apple Kaarten.": {
       "localizations": {
         "en": {
@@ -1553,6 +1663,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "New appointment"
+          }
+        }
+      }
+    },
+    "Nieuwe kaartgegevens downloaden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download new map data"
           }
         }
       }
@@ -1897,22 +2017,22 @@
         }
       }
     },
-    "Routedienst nog niet ingesteld": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Routing service not set up yet"
-          }
-        }
-      }
-    },
     "Routedienst tijdelijk niet beschikbaar": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Routing service temporarily unavailable"
+          }
+        }
+      }
+    },
+    "Routes voor fiets, scooter en brommobiel werken dan niet meer tot je ze opnieuw downloadt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Routes for bicycle, scooter and microcar will stop working until you download it again."
           }
         }
       }
@@ -2263,6 +2383,16 @@
         }
       }
     },
+    "Versie %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@"
+          }
+        }
+      }
+    },
     "Vertrek vanaf waar ik nu ben": {
       "localizations": {
         "en": {
@@ -2363,6 +2493,16 @@
         }
       }
     },
+    "Verwijder kaartgegevens": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete map data"
+          }
+        }
+      }
+    },
     "Verwijder uit vaste bestemmingen": {
       "localizations": {
         "en": {
@@ -2419,6 +2559,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "For car and walking the app opens Apple Maps or Google Maps."
+          }
+        }
+      }
+    },
+    "Voor fiets, scooter en brommobiel rekent de app de route uit op je toestel. Download daarvoor één keer de kaartgegevens van Nederland. Daarna werkt het ook zonder internet.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For bicycle, scooter and microcar the app calculates the route on your device. Download the map data of the Netherlands once for that. After that it also works without internet."
           }
         }
       }

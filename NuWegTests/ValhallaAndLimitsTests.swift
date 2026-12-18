@@ -18,7 +18,7 @@ final class ValhallaTests: XCTestCase {
 
     func testRouteRequestBody() throws {
         let profile = try XCTUnwrap(VehicleRules.routingProfile(for: .moped, speedKmh: 45))
-        let body = object(Valhalla.routeRequestBody(from: home, to: work, profile: profile, language: "nl-NL"))
+        let body = object(ValhallaAPI.routeRequestBody(from: home, to: work, profile: profile, language: "nl-NL"))
 
         XCTAssertEqual(body["costing"], "motor_scooter")
         XCTAssertEqual(body["format"], "osrm")
@@ -40,7 +40,7 @@ final class ValhallaTests: XCTestCase {
     func testAvoidedPlacesAndHeadingAreIncluded() {
         let profile = RoutingProfile(costing: "bicycle")
         let avoid = GeoPoint(latitude: 52.1, longitude: 5.2)
-        let body = object(Valhalla.routeRequestBody(
+        let body = object(ValhallaAPI.routeRequestBody(
             from: home, to: work, profile: profile, language: "en-US", avoid: [avoid], headingDegrees: 270
         ))
         guard case let .array(excluded)? = body["exclude_locations"] else { return XCTFail("geen uitsluitingen") }
@@ -53,47 +53,48 @@ final class ValhallaTests: XCTestCase {
 
     func testRequestBodyEncodesToValidJSON() throws {
         let profile = try XCTUnwrap(VehicleRules.routingProfile(for: .microcar, speedKmh: nil))
-        let data = try JSONEncoder().encode(Valhalla.routeRequestBody(from: home, to: work, profile: profile, language: "nl-NL"))
+        let data = try JSONEncoder().encode(ValhallaAPI.routeRequestBody(from: home, to: work, profile: profile, language: "nl-NL"))
         let json = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
-        XCTAssertEqual(json["costing"] as? String, "low_speed_vehicle")
-        let options = (json["costing_options"] as? [String: Any])?["low_speed_vehicle"] as? [String: Any]
+        XCTAssertEqual(json["costing"] as? String, "auto")
+        let options = (json["costing_options"] as? [String: Any])?["auto"] as? [String: Any]
+        XCTAssertEqual(options?["exclude_highways"] as? Bool, true)
         XCTAssertEqual(options?["top_speed"] as? Int, 45)
         // Hele getallen gaan als integer over de lijn.
         XCTAssertFalse(String(decoding: data, as: UTF8.self).contains("45.0"))
         // En het komt er ongewijzigd weer uit.
         XCTAssertEqual(
             try JSONDecoder().decode(JSONValue.self, from: data),
-            Valhalla.routeRequestBody(from: home, to: work, profile: profile, language: "nl-NL")
+            ValhallaAPI.routeRequestBody(from: home, to: work, profile: profile, language: "nl-NL")
         )
     }
 
     func testParseRouteSummary() throws {
         let json = #"{"code":"Ok","routes":[{"distance":6123.4,"duration":1080.0,"geometry":"abc","legs":[]}],"waypoints":[]}"#
-        let summary = try Valhalla.parseRouteSummary(Data(json.utf8))
+        let summary = try ValhallaAPI.parseRouteSummary(Data(json.utf8))
         XCTAssertEqual(summary.durationSeconds, 1080)
         XCTAssertEqual(summary.distanceMeters, 6123.4)
         XCTAssertEqual(summary.geometry, "abc")
     }
 
     func testParseRouteSummaryErrors() {
-        XCTAssertThrowsError(try Valhalla.parseRouteSummary(Data(#"{"code":"NoRoute","routes":[]}"#.utf8))) { error in
-            XCTAssertEqual(error as? Valhalla.ParseError, .noRoute)
+        XCTAssertThrowsError(try ValhallaAPI.parseRouteSummary(Data(#"{"code":"NoRoute","routes":[]}"#.utf8))) { error in
+            XCTAssertEqual(error as? ValhallaAPI.ParseError, .noRoute)
         }
-        XCTAssertThrowsError(try Valhalla.parseRouteSummary(Data(#"{"code":"NoRoute","message":"No path could be found"}"#.utf8))) { error in
-            XCTAssertEqual(error as? Valhalla.ParseError, .service("No path could be found"))
+        XCTAssertThrowsError(try ValhallaAPI.parseRouteSummary(Data(#"{"code":"NoRoute","message":"No path could be found"}"#.utf8))) { error in
+            XCTAssertEqual(error as? ValhallaAPI.ParseError, .service("No path could be found"))
         }
-        XCTAssertThrowsError(try Valhalla.parseRouteSummary(Data("geen json".utf8)))
+        XCTAssertThrowsError(try ValhallaAPI.parseRouteSummary(Data("geen json".utf8)))
     }
 
     func testParseEdgesConvertsKilometersToMeters() throws {
         let json = #"{"edges":[{"use":"cycleway","length":0.25},{"use":"road","length":1.5,"speed_limit":50},{"length":0.1,"speed_limit":0}]}"#
-        let edges = try Valhalla.parseEdges(Data(json.utf8))
+        let edges = try ValhallaAPI.parseEdges(Data(json.utf8))
         XCTAssertEqual(edges, [
             RouteEdge(use: "cycleway", lengthMeters: 250, postedLimitKmh: nil),
             RouteEdge(use: "road", lengthMeters: 1500, postedLimitKmh: 50),
             RouteEdge(use: "road", lengthMeters: 100, postedLimitKmh: nil),
         ])
-        XCTAssertThrowsError(try Valhalla.parseEdges(Data(#"{"edges":[]}"#.utf8)))
+        XCTAssertThrowsError(try ValhallaAPI.parseEdges(Data(#"{"edges":[]}"#.utf8)))
     }
 
     func testPolylineRoundTrip() {

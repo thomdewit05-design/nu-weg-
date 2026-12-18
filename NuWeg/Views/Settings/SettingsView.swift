@@ -50,6 +50,14 @@ struct SettingsView: View {
             }
 
             Section {
+                MapDataCard(plain: true)
+            } header: {
+                Text("Kaartgegevens")
+            } footer: {
+                Text("Kaartgegevens © OpenStreetMap-bijdragers.")
+            }
+
+            Section {
                 Button {
                     editingHome = true
                 } label: {

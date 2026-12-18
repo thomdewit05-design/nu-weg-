@@ -31,6 +31,8 @@ struct ComparisonView: View {
         }
     }
 
+    @State private var mapData = MapDataStore.shared
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
@@ -55,6 +57,10 @@ struct ComparisonView: View {
                         )
                     }
                     .buttonStyle(.plain)
+                }
+
+                if !mapData.isReady {
+                    MapDataCard()
                 }
 
                 ForEach(missing, id: \.mode) { item in
@@ -106,6 +112,9 @@ struct ComparisonView: View {
             Button("Verwijder", role: .destructive) { delete() }
         }
         .refreshable { await recalculate(force: true) }
+        .onChange(of: mapData.isReady) { _, ready in
+            if ready { Task { await recalculate(force: true) } }
+        }
         .task { await recalculate(force: false) }
     }
 

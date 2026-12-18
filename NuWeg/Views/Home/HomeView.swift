@@ -19,6 +19,8 @@ struct HomeView: View {
             .sorted { $0.sortDate < $1.sortDate }
     }
 
+    @State private var mapData = MapDataStore.shared
+
     var body: some View {
         TimelineView(.periodic(from: .now, by: 30)) { timeline in
             let items = upcoming(at: timeline.date)
@@ -36,6 +38,10 @@ struct HomeView: View {
                                 TripRow(trip: item.trip, arrival: item.arrival)
                             }
                         }
+                    }
+
+                    if !mapData.isReady {
+                        MapDataCard()
                     }
 
                     section("Vaste bestemmingen") {
@@ -72,6 +78,9 @@ struct HomeView: View {
         }
         .refreshable {
             await planner.refreshAll(in: context, isPremium: premium.isPremium, force: true)
+        }
+        .onChange(of: mapData.isReady) { _, ready in
+            if ready { Task { await planner.refreshAll(in: context, isPremium: premium.isPremium, force: true) } }
         }
     }
 

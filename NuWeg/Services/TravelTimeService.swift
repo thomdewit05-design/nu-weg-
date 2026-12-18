@@ -8,7 +8,7 @@ struct TravelEstimate: Equatable {
     var fetchedAt: Date
 }
 
-enum TravelTimeError: Error {
+enum TravelTimeError: Error, Equatable {
     case noRoute
     case notConfigured
     case creditExhausted

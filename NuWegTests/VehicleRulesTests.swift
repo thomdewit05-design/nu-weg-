@@ -17,7 +17,7 @@ final class VehicleRulesTests: XCTestCase {
         XCTAssertEqual(VehicleRules.routingProfile(for: .mofa, speedKmh: nil)?.costing, "bicycle")
         XCTAssertEqual(VehicleRules.routingProfile(for: .moped, speedKmh: nil)?.costing, "motor_scooter")
         XCTAssertEqual(VehicleRules.routingProfile(for: .speedPedelec, speedKmh: nil)?.costing, "motor_scooter")
-        XCTAssertEqual(VehicleRules.routingProfile(for: .microcar, speedKmh: nil)?.costing, "low_speed_vehicle")
+        XCTAssertEqual(VehicleRules.routingProfile(for: .microcar, speedKmh: nil)?.costing, "auto")
     }
 
     func testEveryNavigableModeHasARoutingProfile() {

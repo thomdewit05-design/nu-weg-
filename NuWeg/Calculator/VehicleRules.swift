@@ -73,11 +73,11 @@ public enum VehicleRules {
             ])
         case .microcar:
             if let microcarOverride { return microcarOverride }
-            // Rijbaan; geen fietspaden, autowegen (100) en autosnelwegen. Wegen tot 80 km/u mogen wel.
-            return RoutingProfile(costing: "low_speed_vehicle", options: [
-                "vehicle_type": "low_speed_vehicle",
+            // Rijbaan; geen fietspaden en geen autosnelwegen. De rekenmotor op het toestel heeft geen
+            // eigen brommobielprofiel: autoprofiel met topsnelheid 45 en zonder snelwegen.
+            return RoutingProfile(costing: "auto", options: [
                 "top_speed": .number(Double(microcarKmh)),
-                "max_allowed_speed_limit": 80,
+                "exclude_highways": true,
             ])
         }
     }

@@ -573,6 +573,9 @@ struct NavigationFailureView: View {
                     }
                     .buttonStyle(PrimaryButtonStyle())
                 }
+                if failure == .notConfigured {
+                    MapDataCard()
+                }
                 if case .dailyLimit = failure {
                     Button("Bekijk premium") {
                         onClose()
@@ -625,7 +628,7 @@ struct NavigationFailureView: View {
         switch failure {
         case .locationDenied: "Locatie staat uit"
         case .locationUnavailable: "Je plek is niet te bepalen"
-        case .notConfigured: "Navigatie is nog niet ingesteld"
+        case .notConfigured: "Kaartgegevens nodig"
         case .creditExhausted, .disabledRemotely: "Navigatie is even niet beschikbaar"
         case .dailyLimit: "Daglimiet bereikt"
         case .noRoute: "Geen route gevonden"
@@ -641,7 +644,7 @@ struct NavigationFailureView: View {
         case .locationUnavailable:
             String(localized: "Ga even naar buiten of wacht tot je telefoon je plek gevonden heeft, en probeer het opnieuw.")
         case .notConfigured:
-            String(localized: "De routedienst is in deze versie nog niet gekoppeld.")
+            String(localized: "Download eerst de kaartgegevens van Nederland. Daarna rekent de app de route uit op je toestel.")
         case .creditExhausted:
             String(localized: "De routedienst is op dit moment niet bereikbaar. Je kunt de route openen in Apple Kaarten.")
         case .disabledRemotely:
@@ -652,7 +655,7 @@ struct NavigationFailureView: View {
         case .noRoute:
             String(localized: "Er is geen route voor dit voertuig naar deze bestemming.")
         case .offline:
-            String(localized: "Een route berekenen kan alleen met internet. Probeer het opnieuw als je weer bereik hebt.")
+            String(localized: "Er is geen verbinding. Probeer het opnieuw als je weer bereik hebt.")
         case .other:
             String(localized: "De route kon niet worden berekend. Probeer het opnieuw.")
         }
